@@ -1,8 +1,9 @@
 # RSS ticker
 
 The newest posts from 21 news, tech and other feeds, typed out as a ticker
-on an Atari 5200 with a FujiNet cart, an Atari 400/800/XL/XE (48K), or a
-TRS-80 Color Computer 1, 2 or 3 with a FujiNet. It is built on
+on an Atari 5200 with a FujiNet cart, an Atari 400/800/XL/XE (48K), a
+TRS-80 Color Computer 1, 2 or 3, or a Coleco Adam, with a FujiNet. It is
+built on
 fujinet-atariage-ticker, with the same look and
 behaviour.
 
@@ -18,6 +19,10 @@ behaviour.
 
 *The CoCo, in MAME, on the live feeds: drawn from its screen memory in the
 MC6847's own characters.*
+
+![The ticker on the Adam](docs/ticker-adam.png)
+
+*The Adam, in adamcore (FujiNet Go Adam's core).*
 
 ## What it does
 
@@ -44,7 +49,7 @@ masthead.
 Each row scrolls up smoothly, one scanline a frame. It is then typed at 300
 baud (30 characters a second; 25 on a PAL machine), with a quiet tick per
 character. A block cursor blinks between posts. `*` on the 5200's keypad,
-ESC on the 800, or BREAK on the CoCo goes back to CONFIG.
+ESC on the 800, BREAK on the CoCo, or ESCAPE on the Adam goes back to CONFIG.
 
 ### The feeds
 
@@ -108,12 +113,22 @@ The CoCo, in MAME (`emu/coco`) over DriveWire (the Becker port):
 - error, long-body, BREAK-to-CONFIG and sound (WAV) runs;
 - the self-test build: 0 BAD.
 
+The Adam, in adamcore (`emu/adam`) over AdamNet-over-IP:
+- one live rotation of all 21 feeds through fujinet-pc ADAM (firmware master);
+- canned posts;
+- 25 minutes against fakefeed (5 s visits, so later visits come round), with
+  every added post shown once;
+- error, long-body, sound (WAV), booted-from-CONFIG and ESCAPE-to-CONFIG runs;
+- every RAM and VRAM dump checked: the screen shows what the shadow holds;
+- the self-test build: 0 BAD.
+
 ## Building
 
 ```
 make atari5200       # r2r/atari5200/rss-ticker.bin: a 32K cart image (load it as .a52)
 defoogi make atari   # r2r/atari/rss-ticker.com (an XEX) and rss-ticker.atr (boots with picoboot)
 defoogi make coco    # r2r/coco/rss-ticker.dsk: TICKER.BIN and AUTOEXEC.BAS
+defoogi make adam    # r2r/adam/rss-ticker.ddp
 make test            # fold, date and pick on the host, over every saved feed
 make mast            # regenerate the mastheads (Pillow, rsvg-convert; XRoar's source for the CoCo preview)
 ```
@@ -124,12 +139,13 @@ The 5200 builds on the host. It needs:
   which has the 5200 bus, the crt0 that skips the BIOS title, and the keypad;
 - `mekkogx/`, vendored from fk-5200, which has the atari5200 platform.
 
-The 800 and the CoCo build in defoogi, which has mekkogx's `atr`, CMOC and
-decb. Their fujinet-lib is release 5.1.1, downloaded into `_cache`.
+The 800, the CoCo and the Adam build in defoogi, which has mekkogx's `atr`,
+CMOC, decb and z88dk. Their fujinet-lib is release 5.1.1, downloaded into
+`_cache`.
 
 `src/gen/feeds.c` (the feed table) is written again on every build. The
-mastheads (`src/atari/gen/mast.s`, `src/coco/gen/mast.c`) are checked in, so
-a build doesn't need Pillow.
+mastheads (`src/atari/gen/mast.s`, `src/coco/gen/mast.c`,
+`src/adam/gen/mast.c`) are checked in, so a build doesn't need Pillow.
 
 Test builds take `TICKER_DEFS`. Delete `build/` between variants:
 
@@ -202,6 +218,43 @@ rows 4-15  the posts, 32 columns: the title, the author or time as an inverse
   `TICKER_SELFTEST` build types the portable code's fixed cases as OK or BAD
   on the target, which catches this kind of thing.
 
+### The Adam
+
+The Adam's version draws the whole screen in Graphics II on the TMS9918A:
+
+```
+rows 0-4   the masthead: 256 x 40 pixels from the same logos as the Ataris',
+           two colours to each 8-pixel run
+rows 5-23  the posts, 32 columns, each row in its feed's colours (the
+           Ataris' looks: bg, title, author or time, body, cursor), kept as
+           it scrolls up
+```
+
+- **Font:** the Adam's own (z88dk's `font_8x8_coleco_adam_system`), in upper
+  and lower case, made bold: its 5-pixel letters in 8-pixel cells read thin
+  and far apart on a TV.
+- **Scrolling:** the TMS can't fine-scroll, so a new row moves the text up a
+  whole row, at once. Graphics II gives each third of the screen its own 256
+  characters, so `src/adam/scr.c` keeps a cache per third of the (letter,
+  colour) pairs on show, each made once in a free slot and shared. A new
+  row is written into the name table that isn't shown, and shown at the next
+  frame; rows that move into another third get that third's slots first, in
+  slots nothing shows. No row is redrawn on screen.
+- **The frame clock** is the VDP's interrupt, the Z80's NMI
+  (`src/adam/vdp.asm`). It also blinks the cursor and plays the sound, so
+  both go on while EOS waits on AdamNet. The VDP's writers lock it out, as
+  fujinet-fujiblast's do. Booted from CONFIG, the VDP's interrupt line can
+  already be down; start-up reads the VDP's status first, or the clock
+  never ticks.
+- **Sound:** the SN76489. A tick is half a millisecond of white noise; the
+  chime is two notes that fade.
+- **Quitting:** ESCAPE sets the FujiNet to boot CONFIG and starts EOS over
+  (`eos_init`), as CONFIG does to boot a disk. A jump to 0 in the
+  SmartWriter ROM hung in adamcore.
+- **z88dk's sccz80**, as the 5.1.1 Adam lib and eos.lib are built with it.
+  It warns that `++s >= 255` is always false on a `uint8_t`, and it can't
+  take `sizeof` a struct member. The self-test build gives 0 BAD.
+
 ## Mastheads
 
 On the Ataris, `tools/mkmast.py` draws each masthead from the logo in
@@ -233,6 +286,18 @@ reads `src/mc6847/font-6847.c` under `XROAR`, by default
 `~/Workspace/xroar-1.11`); without it the preview is skipped.
 
 ![The CoCo mastheads](docs/coco-mastheads.png)
+
+The Adam's are drawn by `tools/tmsmast.py` with mkmast's drawing, at the
+TMS9918's 256 pixels (each 8/7 as wide as tall). Each pixel takes the
+nearest of the look's colours, which map to the nearest TMS colours (`tms`
+in `tools/looks.py` where that's wrong). Greys go to black, grey or white by
+how light they are, as the nearest colour of a dark grey is green. A run of
+8 pixels with more than two colours keeps the pair that draws it best. They
+pack to 11K with the same LZ77 code, unpacked by `src/adam/vdp.asm`.
+`make mast` also writes `docs/adam-mastheads.png`, in the Adam's font made
+bold (from z88dk's `font_8x8_coleco_adam_system.bin`).
+
+![The Adam mastheads](docs/adam-mastheads.png)
 
 ## Testing
 
@@ -290,6 +355,26 @@ LIVE=1 SECS=900 TK_SHOTS=60,240,420 emu/coco/run.sh /tmp/live    # once, never i
 emu/coco/shot.py --strip docs/ticker-coco.png /tmp/live/shot0[123].scr
 ```
 
+The Adam's rig is `emu/adam/run.sh`. `emu/adam/adamrig.c` (adamcore's
+headless runner, built against `~/Workspace/adamcore/build/libadamcore.a`)
+listens for AdamNet over IP, and a private fujinet-pc ADAM dials it and
+serves the image as the first disk, with fakefeed, in a namespace. That
+fujinet-pc is built from fujinet-firmware master into `_cache/fw-adam`
+(`git clone --shared`, then cmake `-DFUJINET_TARGET=ADAM`, targets
+`fujinet` and `dist`); the older fujinet-pc-adam has no XML parser. adamrig
+dumps RAM and VRAM every `DUMP` frames: `emu/adam/screen.py` decodes them
+into the same log, and `emu/adam/vramcheck.py` checks every text cell on
+screen against `src/adam/scr.c`'s shadow. `CONFIG=1` boots through CONFIG,
+the user's way; `KEYS` types (`\e` is ESCAPE).
+
+```
+defoogi make adam TICKER_DEFS=-DVISIT_SECS=5 FEED_BASE=http://127.0.0.1:8099/
+SECS=1500 DUMP=240 emu/adam/run.sh /tmp/soaka --add-each 1 --insert-at 3 --redate bbc
+emu/check_posts.py /tmp/soaka
+emu/adam/vramcheck.py /tmp/soaka r2r/adam/rss-ticker.map
+CONFIG=1 KEYS=keys WAV=1 emu/adam/run.sh /tmp/cfga     # keys: "70 \e"
+```
+
 ```
 SECS=900 EVERY=4 POKEY=1 emu/atari/rig.sh /tmp/soak8 --add-each 1 --insert-at 3
 emu/check_posts.py /tmp/soak8
@@ -302,15 +387,19 @@ SECS=150 GTIA=1 POKEY=1 PAL=1 emu/atari/rig.sh /tmp/pal8   # (a canned build)
   because the newest post can be anywhere in an unsorted feed: Bloomberg's
   was item 45 of 100. On the 5200 a date costs about 45 ms in the rig, so
   the Guardian (112 items) takes 5.7 s. On the 800 it costs about 270 ms,
-  so the Guardian takes about 30 s. The 800 only stops early on feeds that
-  list their newest first.
+  so the Guardian takes about 30 s. In adamcore a date costs about 140 ms
+  (16 s for the Guardian): a query and its answer are eight AdamNet
+  transactions, and adamcore's link to fujinet-pc seems to take about a frame
+  each, so a real Adam may well be faster. The 800, the CoCo and the Adam
+  stop early on feeds that list their newest first.
 - **Never the same query twice in a row.** The FujiNet's parser takes a
   repeated query as "the next match". Every query here names its item.
 - **Queries go at their exact length.** On FujiBus firmware (the 5200 cart's
   ESP32-S3, and fujinet-pc RS232), `rs232Network::fujidev_set_query` keeps
   every byte of the query, NULs included, as of 2026-12. A query padded to
   256 bytes, as SIO clients send it, then matches nothing. `src/feed.c` sends
-  `strlen` bytes on the 5200.
+  `strlen` bytes on the 5200, and on the Adam, where AdamNet would spend
+  30 ms a query on the padding.
 - **The parser's line ending is set to `$FF`.** UTF-8 never uses that byte.
   Otherwise it is `$9B` on the cart and CR LF on fujinet-pc.
 - **Entities are decoded on the Atari.** Feeds encode some entities twice (Al
@@ -332,6 +421,7 @@ SECS=150 GTIA=1 POKEY=1 PAL=1 emu/atari/rig.sh /tmp/pal8   # (a canned build)
 | `src/atari/` | both Ataris: display list, masthead buffers, VBI and DLI, screen and sound; the 800's start chunk and linker config |
 | `src/atari5200/` | the 5200's linker config |
 | `src/coco/` | the CoCo: screen, IRQ clock, keys, sound, CONFIG; CMOC header shims; mastheads |
-| `tools/` | `feeds.py`, `looks.py`, `mkfeeds.py`, `mkmast.py`, `cocomast.py`, `mkvectors.py`, `fakefeed.py`; `vdg.py` draws VDG screens |
+| `src/adam/` | the Adam: screen and glyph cache, keys, CONFIG (`scr.c`); VDP writers, NMI, sound, LZ unpacker (`vdp.asm`); mastheads |
+| `tools/` | `feeds.py`, `looks.py`, `mkfeeds.py`, `mkmast.py`, `cocomast.py`, `tmsmast.py`, `mkvectors.py`, `fakefeed.py`; `vdg.py` draws VDG screens; `adam_end.py` checks the Adam program's size |
 | `assets/logos/` | the logos, and where each came from |
-| `emu/` | the MAME rig (5200), `emu/atari/` the atari800 rig, `emu/coco/` the CoCo's MAME rig |
+| `emu/` | the MAME rig (5200), `emu/atari/` the atari800 rig, `emu/coco/` the CoCo's MAME rig, `emu/adam/` the Adam's adamcore rig |

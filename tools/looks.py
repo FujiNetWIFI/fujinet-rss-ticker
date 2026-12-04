@@ -20,6 +20,9 @@ Each look:
            then overwrites the second's colours
   card     the rows' colours: bg, title, who (author or time), body, cursor
   atari    {hex: Atari colour} where the nearest match isn't right
+  tms      {hex: TMS9918 colour}, the same for the Adam (tools/tmsmast.py)
+  tms_card {field: TMS9918 colour}: a card colour of the Adam's, where one
+           hex is two fields that the TMS can't both show
 """
 
 VERDANA_B = "/usr/share/fonts/TTF/Verdanab.TTF"
@@ -113,7 +116,8 @@ LOOKS = {
     "hn": dict(logo="hn.svg", bg="#FF6600", colors=[WHITE, BLACK], height=24,
                border=WHITE, text=("Hacker News", VERDANA_B, BLACK),
                card=light(BLACK, "#828282", "#FF6600", body="#828282", bg="#F6F6EF"),
-               atari={"#FF6600": 0x38, "#828282": 0x06}),
+               atari={"#FF6600": 0x38, "#828282": 0x06},
+               tms_card={"who": 6, "body": 1}),
     "lifehacker": dict(logo="lifehacker.svg", bg=WHITE, colors=["#363636", "#6FB538"],
                        height=28, rules=[("#6FB538", 2)],
                        card=light("#363636", "#4E8F25", "#4E8F25"),

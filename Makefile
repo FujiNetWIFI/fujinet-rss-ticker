@@ -9,10 +9,12 @@ PRODUCT = rss-ticker
 #   defoogi make coco r2r/coco/rss-ticker.dsk: TICKER.BIN and an AUTOEXEC.BAS
 #                     (10 RUNM"TICKER")
 #                     (CoCo 1, 2 and 3: the VDG's text screen)
+#   defoogi make adam r2r/adam/rss-ticker.ddp (the Coleco Adam: Graphics II)
 #   make test         src/fold.c, date.c, pick.c on the host, over every
 #                     saved feed in tests/data/feeds
 #   make feeds        regenerate src/gen/feeds.c (tools/feeds.py)
-#   make mast         regenerate the mastheads (Pillow, rsvg-convert)
+#   make mast         regenerate the mastheads (Pillow, rsvg-convert): the
+#                     Ataris', the CoCo's and the Adam's
 #
 # The two Ataris share src/atari: the same ANTIC, GTIA and POKEY at other
 # addresses, and other OS vectors (src/atari/screen.inc, .ifdef
@@ -29,12 +31,12 @@ PRODUCT = rss-ticker
 #   make atari5200 FEED_BASE=http://127.0.0.1:8099/   (the rig's fakefeed)
 # Every build writes src/gen/feeds.c again, so a plain build always has the
 # real URLs.
-PLATFORMS = atari5200 atari coco
+PLATFORMS = atari5200 atari coco adam
 
 # SRC_DIRS may use the literal %PLATFORM% token.
 SRC_DIRS = src src/gen src/%PLATFORM% src/%PLATFORM%/gen
 
-ifneq ($(filter atari coco,$(PLATFORM)),)
+ifneq ($(filter atari coco adam,$(PLATFORM)),)
   # 5.0.0 is the first release with PARSER_XML; the FujiNet must run
   # firmware from 2026-09-16 (#1557) or later for its XML parser.
   FUJINET_LIB = 5.1.1
@@ -84,7 +86,23 @@ ifeq ($(PLATFORM),coco)
   DISK_EXTRA_DEPS += r2r/coco/$(PRODUCT).bin Makefile
 endif
 
+# ---- Coleco Adam: Graphics II on the TMS9918A (src/adam), z88dk's sccz80:
+# the 5.1.1 Adam lib and eos.lib are built with it. The VDP's frame
+# interrupt is the NMI (src/adam/vdp.asm, CRT_ENABLE_NMI=2); z88dk's screen
+# set-up and console are left out (the ticker draws its own). The program
+# and its bss must end under C800h, where the boot block sits: adam/
+# executable-post checks the map.
+EXTRA_INCLUDE_ADAM = src/adam
+ADAM_PRAGMAS = -pragma-define:CRT_ENABLE_NMI=2 -pragma-define:CRT_INITIALIZE_BSS=1 \
+               -pragma-define:CRT_ENABLE_STDIO=0 -pragma-define:CLIB_DEFAULT_SCREEN_MODE=-1 \
+               -pragma-define:CLIB_EXIT_SCREEN_MODE=-1 -pragma-redirect:fputc_cons=l_ret
+CFLAGS_EXTRA_ADAM = -DWRAP_W=32 -DSCAN_STOP $(TICKER_DEFS)
+LDFLAGS_EXTRA_ADAM = -m $(ADAM_PRAGMAS)
+
 include mekkogx/toplevel-rules.mk
+
+adam/executable-post::
+	python3 -I tools/adam_end.py r2r/adam/$(PRODUCT).map
 
 coco/disk-post::
 	@mkdir -p build
@@ -96,7 +114,8 @@ coco/disk-post::
 
 # the feed table, before every build (mkfeeds.py leaves an unchanged file
 # alone, so nothing rebuilds for nothing)
-$(R2R_DIR)/atari5200/$(MEKKO_TARGET) $(R2R_DIR)/atari/$(MEKKO_TARGET) $(R2R_DIR)/coco/$(MEKKO_TARGET): feeds
+$(R2R_DIR)/atari5200/$(MEKKO_TARGET) $(R2R_DIR)/atari/$(MEKKO_TARGET) $(R2R_DIR)/coco/$(MEKKO_TARGET) \
+$(R2R_DIR)/adam/$(MEKKO_TARGET): feeds
 
 HOST_SRC = src/fold.c src/date.c src/pick.c
 
@@ -118,3 +137,4 @@ feeds:
 mast:
 	python3 -I tools/mkmast.py
 	python3 -I tools/cocomast.py
+	python3 -I tools/tmsmast.py

@@ -150,8 +150,9 @@ static char     iobuf[IOBUF];   /* the URL, then queries and their answers */
 /* SIO sends a query as a fixed 256-byte frame. FujiBus (the 5200 cart's
    bus) sends what it is given, and its firmware (rs232Network, as of
    2026-12) takes every byte as the query, NULs too: a padded query then
-   matches nothing. */
-#ifdef __ATARI5200__
+   matches nothing. AdamNet sends what it is given too, at 62.5 kbit/s:
+   the padding would cost 30 ms a query. */
+#if defined(__ATARI5200__) || defined(__ADAM__)
 #define QUERY_LEN   strlen(iobuf)
 #else
 #define QUERY_LEN   IOBUF

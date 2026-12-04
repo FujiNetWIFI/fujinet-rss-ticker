@@ -25,3 +25,4 @@ __pycache__/
 # written by every build (tools/mkfeeds.py)
 src/gen/
 emu/atari/asim
+emu/adam/adamrig

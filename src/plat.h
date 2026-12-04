@@ -43,7 +43,7 @@ extern uint8_t frames_per_sec;  /* 50 on a PAL 800, else 60 */
 #endif
 
 /* Has the key that leaves been pressed since the last call? (The 5200's
-   keypad *; the 800's ESC.) */
+   keypad *; the 800's ESC; the CoCo's BREAK; the Adam's ESCAPE.) */
 uint8_t  plat_quit_key(void);
 
 /* Back to the FujiNet's CONFIG. Returns only if that failed. */

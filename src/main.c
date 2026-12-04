@@ -238,7 +238,7 @@ int main(void)
                 feed_date(0, &when, &e);
                 date_hhmm(when, queue[0].who);
                 type_row(queue[0].who, C_BODY);
-                feed_title(0, queue[0].title, sizeof(queue[0].title) - 1);
+                feed_title(0, queue[0].title, TITLE_ROWS * WRAP_W);    /* (sccz80: no sizeof a member) */
                 type_text(queue[0].title, C_TITLE, 1);
             }
             feed_close();
