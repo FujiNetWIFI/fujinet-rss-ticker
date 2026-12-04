@@ -9,6 +9,14 @@
 
 #include "date.h"
 
+/* CMOC multiplies a byte by a small constant in 8 bits, and says nothing:
+   widen first there (cc65's text is left as it was). */
+#ifdef _CMOC_VERSION_
+#define W16(x)      ((uint16_t) (x))
+#else
+#define W16(x)      (x)
+#endif
+
 static const char *p;
 static uint16_t    year;
 static uint8_t     mon, day, hh, mm, ss;
@@ -119,7 +127,7 @@ static uint8_t zone(void)
     z[2] = p[0] && p[1] ? lower(p[2]) : 0;
     for (i = 0; i < 8; ++i)
         if (!memcmp(z, zones + i * 3, 3)) {
-            off = -(int16_t) (zone_west[i] * 60);
+            off = -(int16_t) (W16(zone_west[i]) * 60);
             return 1;
         }
     return 1;                           /* unknown: take it as UTC */
@@ -214,9 +222,13 @@ uint32_t date_parse(const char *s)
     if (mon > 2 && (year & 3) == 0 && year != 100)
         ++days;
     t = (uint32_t) days * 86400UL + (uint32_t) hh * 3600UL +
-        (uint16_t) (mm * 60) + ss;
+        (uint16_t) (W16(mm) * 60) + ss;
     t -= (int32_t) off * 60;
+#ifdef _CMOC_VERSION_
+    return t ? t : 1UL;         /* CMOC can't emit a long ? : int */
+#else
     return t ? t : 1;
+#endif
 }
 
 void date_hhmm(uint32_t when, char *out)

@@ -1,12 +1,23 @@
 # RSS ticker
 
 The newest posts from 21 news, tech and other feeds, typed out as a ticker
-on an Atari 5200 with a FujiNet cart, or an Atari 400/800/XL/XE (48K) with a
-FujiNet. It is built on
+on an Atari 5200 with a FujiNet cart, an Atari 400/800/XL/XE (48K), or a
+TRS-80 Color Computer 1, 2 or 3 with a FujiNet. It is built on
 fujinet-atariage-ticker, with the same look and
 behaviour.
 
-![The ticker](docs/ticker.png)
+![The ticker on the Atari 5200](docs/ticker.png)
+
+*The Atari 5200, in MAME.*
+
+![The ticker on the Atari 800](docs/ticker-800.png)
+
+*The Atari 800, in atari800, on the live feeds.*
+
+![The ticker on the CoCo](docs/ticker-coco.png)
+
+*The CoCo, in MAME, on the live feeds: drawn from its screen memory in the
+MC6847's own characters.*
 
 ## What it does
 
@@ -32,8 +43,8 @@ masthead.
 
 Each row scrolls up smoothly, one scanline a frame. It is then typed at 300
 baud (30 characters a second; 25 on a PAL machine), with a quiet tick per
-character. A block cursor blinks between posts. `*` on the 5200's keypad, or
-ESC on the 800, goes back to CONFIG.
+character. A block cursor blinks between posts. `*` on the 5200's keypad,
+ESC on the 800, or BREAK on the CoCo goes back to CONFIG.
 
 ### The feeds
 
@@ -90,15 +101,21 @@ The 800, in atari800 (`emu/atari`) over NetSIO:
 - 15 minutes against fakefeed, with every added post shown once;
 - error, long-body and ESC-to-CONFIG runs.
 
-![The 800 ticker, live](docs/ticker-800.png)
+The CoCo, in MAME (`emu/coco`) over DriveWire (the Becker port):
+- one live rotation of all 21 feeds through fujinet-pc COCO;
+- a CoCo 1/2 and a CoCo 3 on canned posts;
+- 15 minutes against fakefeed, with every added post shown once;
+- error, long-body, BREAK-to-CONFIG and sound (WAV) runs;
+- the self-test build: 0 BAD.
 
 ## Building
 
 ```
 make atari5200       # r2r/atari5200/rss-ticker.bin: a 32K cart image (load it as .a52)
 defoogi make atari   # r2r/atari/rss-ticker.com (an XEX) and rss-ticker.atr (boots with picoboot)
+defoogi make coco    # r2r/coco/rss-ticker.dsk: TICKER.BIN and AUTOEXEC.BAS
 make test            # fold, date and pick on the host, over every saved feed
-make mast            # regenerate the mastheads (Pillow, rsvg-convert)
+make mast            # regenerate the mastheads (Pillow, rsvg-convert; XRoar's source for the CoCo preview)
 ```
 
 The 5200 builds on the host. It needs:
@@ -107,12 +124,12 @@ The 5200 builds on the host. It needs:
   which has the 5200 bus, the crt0 that skips the BIOS title, and the keypad;
 - `mekkogx/`, vendored from fk-5200, which has the atari5200 platform.
 
-The 800 builds in defoogi, which has mekkogx's `atr`. Its fujinet-lib is
-release 5.1.1, downloaded into `_cache`.
+The 800 and the CoCo build in defoogi, which has mekkogx's `atr`, CMOC and
+decb. Their fujinet-lib is release 5.1.1, downloaded into `_cache`.
 
-`src/gen/feeds.c` (the feed table) is written again on every build.
-`src/atari/gen/mast.s` (the mastheads) is checked in, so a build doesn't
-need Pillow.
+`src/gen/feeds.c` (the feed table) is written again on every build. The
+mastheads (`src/atari/gen/mast.s`, `src/coco/gen/mast.c`) are checked in, so
+a build doesn't need Pillow.
 
 Test builds take `TICKER_DEFS`. Delete `build/` between variants:
 
@@ -151,11 +168,45 @@ On the 800:
   their 50 frames. The colours are tuned for NTSC, so PAL hues shift a
   little.
 
+### The CoCo
+
+The CoCo version runs on the screen a CoCo boots with: the VDG's 32 × 16
+text, at $0400. One program covers the CoCo 1, 2 and 3.
+
+```
+rows 0-3   the masthead: SG4 semigraphics, 64 × 8 blocks in the VDG's 8 colours
+rows 4-15  the posts, 32 columns: the title, the author or time as an inverse
+           bar, the body, then a divider: a line in the feed's colour, with
+           a block cursor in that colour blinking at its left
+```
+
+- **Colour:** VDG text is dark on green or inverse, nothing else. Colour
+  comes from SG4 blocks only: the masthead, the dividers and the cursor.
+- **Scrolling:** the VDG can't fine-scroll, so a new row moves the text up a
+  whole row.
+- **Mastheads:** `tools/cocomast.py` builds each logo by hand on a 64 × 8
+  grid. It uses two pixel fonts, blocks with letters cut out of them (BBC's
+  blocks, Wired's alternating boxes, NPR's), and small icons. An SG4 cell
+  holds one colour, which the tool checks. A feed's accent colour is never
+  green: the text rows are green, so a green cursor or divider would vanish.
+  All 21 are under [Mastheads](#mastheads).
+- **Sound:** the 6-bit DAC. A click a character, and the two-note chime from
+  timed loops. Every write keeps $FF20's bit 1, the bit-banger's RS-232 out,
+  which DriveWire uses.
+- **Starting it:** AUTOEXEC.BAS is `10 RUNM"TICKER"`. The program loads at
+  $0E00, over the BASIC program that loads it: `LOADM"TICKER":EXEC` gives
+  `?SN ERROR`, because the rest of the line is gone by then.
+- **Quitting:** BREAK sets the FujiNet to boot CONFIG and cold-starts.
+- **CMOC:** a byte times a small constant gives a byte, with no warning: the
+  minutes in `date.c` came out wrong until `W16()` widened them. A
+  `TICKER_SELFTEST` build types the portable code's fixed cases as OK or BAD
+  on the target, which catches this kind of thing.
+
 ## Mastheads
 
-`tools/mkmast.py` draws each masthead from the logo in `assets/logos` (see
-`SOURCES-*.md` there for where each came from) and the colours in
-`tools/looks.py`:
+On the Ataris, `tools/mkmast.py` draws each masthead from the logo in
+`assets/logos` (see `SOURCES-*.md` there for where each came from) and the
+colours in `tools/looks.py`:
 - the logo is placed on its brand background;
 - each pixel takes the nearest of four colours;
 - accent rules under the logo become colour bands of their own, switched by
@@ -171,7 +222,17 @@ own font. The preview uses atari800's palette, which is paler than a real
 set or MAME and turns oranges brown, so `tools/looks.py` picks the warm
 colours by hand.
 
-![The mastheads](docs/mastheads.png)
+![The Atari mastheads](docs/mastheads.png)
+
+The CoCo's are composed by hand in `tools/cocomast.py`, as SG4 blocks (see
+[The CoCo](#the-coco)). `make mast` also writes
+`_cache/coco-mastheads.png`: every masthead over the same sample post, in
+the MC6847's characters and MAME's VDG colours, which were measured from
+real hardware. The characters come from XRoar's source (`tools/vdg.py`
+reads `src/mc6847/font-6847.c` under `XROAR`, by default
+`~/Workspace/xroar-1.11`); without it the preview is skipped.
+
+![The CoCo mastheads](docs/coco-mastheads.png)
 
 ## Testing
 
@@ -212,6 +273,22 @@ NetSIO, with fakefeed, all in a network namespace. It runs in real time, and
 dumps RAM every few seconds. `emu/atari/screen.py` decodes those dumps into the
 same log, for `check_posts.py`. With `GTIA=1` it also fails on any VSCROL or
 display list pointer write after ANTIC has started the masthead.
+
+The CoCo's rig is `emu/coco/run.sh`. It uses MAME's `coco` or `coco3`, with
+HDB-DOS and the Becker port, against a private fujinet-pc COCO and fakefeed,
+in a namespace. It runs in real time, because DriveWire's waits are counted
+loops. `emu/coco/ticker.lua` writes the same log for `check_posts.py`,
+and saves the screen's bytes at `TK_SHOTS`. MAME's charset ROMs are blank
+here, so its own picture has no text: `emu/coco/shot.py` draws the saved
+screens with `tools/vdg.py`, and `--strip` puts several side by side.
+
+```
+SECS=900 TK_EVERY=4 emu/coco/run.sh /tmp/soakc --add-each 1 --insert-at 3
+emu/check_posts.py /tmp/soakc
+defoogi make coco TICKER_DEFS=-DTICKER_SELFTEST && SECS=40 TK_EVERY=1 emu/coco/run.sh /tmp/st
+LIVE=1 SECS=900 TK_SHOTS=60,240,420 emu/coco/run.sh /tmp/live    # once, never in a loop
+emu/coco/shot.py --strip docs/ticker-coco.png /tmp/live/shot0[123].scr
+```
 
 ```
 SECS=900 EVERY=4 POKEY=1 emu/atari/rig.sh /tmp/soak8 --add-each 1 --insert-at 3
@@ -254,6 +331,7 @@ SECS=150 GTIA=1 POKEY=1 PAL=1 emu/atari/rig.sh /tmp/pal8   # (a canned build)
 | `src/plat.h` | what a platform provides |
 | `src/atari/` | both Ataris: display list, masthead buffers, VBI and DLI, screen and sound; the 800's start chunk and linker config |
 | `src/atari5200/` | the 5200's linker config |
-| `tools/` | `feeds.py`, `looks.py`, `mkfeeds.py`, `mkmast.py`, `mkvectors.py`, `fakefeed.py` |
+| `src/coco/` | the CoCo: screen, IRQ clock, keys, sound, CONFIG; CMOC header shims; mastheads |
+| `tools/` | `feeds.py`, `looks.py`, `mkfeeds.py`, `mkmast.py`, `cocomast.py`, `mkvectors.py`, `fakefeed.py`; `vdg.py` draws VDG screens |
 | `assets/logos/` | the logos, and where each came from |
-| `emu/` | the MAME rig (5200), `emu/atari/` the atari800 rig |
+| `emu/` | the MAME rig (5200), `emu/atari/` the atari800 rig, `emu/coco/` the CoCo's MAME rig |

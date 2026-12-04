@@ -15,7 +15,9 @@
 
 #include <stdint.h>
 
-#define WRAP_W      20          /* screen columns */
+#ifndef WRAP_W
+#define WRAP_W      20          /* screen columns (the CoCo's 32: -DWRAP_W) */
+#endif
 
 /* What a value holds. Feeds put entities everywhere, sometimes encoded
    twice (Al Jazeera's "&#039;" arrives as text after the XML's own

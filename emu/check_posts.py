@@ -34,7 +34,7 @@ def main():
     chimes = 0
     log = open(os.path.join(out, "ticker.log")).read()
     for block in re.split(r"^---- ", log, flags=re.M)[1:]:
-        rows = re.findall(r"^\s*\d+ \|(.{20})\| (\S{20}) (\S+)$", block, re.M)
+        rows = re.findall(r"^\s*\d+ \|(.*)\| (\S+) (\S+)$", block, re.M)
         cur, start = [], 0
         for k, (text, cols, feed) in enumerate(rows):
             if cols.startswith("T"):

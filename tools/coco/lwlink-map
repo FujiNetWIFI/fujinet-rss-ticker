@@ -1,0 +1,14 @@
+#!/bin/sh
+# lwlink-map -- CMOC's linker, keeping the map: CMOC hands lwlink a map
+# file and deletes it afterwards. The copy goes beside the program
+# as rss-ticker.sym (CMOC deletes rss-ticker.map), for the MAME rig.
+out= map=
+for a in "$@"; do
+    case "$a" in
+    --output=*) out="${a#--output=}" ;;
+    --map=*) map="${a#--map=}" ;;
+    esac
+done
+lwlink "$@" || exit $?
+[ -n "$map" ] && [ -n "$out" ] && cp "$map" "${out%.*}.sym"
+exit 0

@@ -113,7 +113,95 @@ static void type_error(const char *what, uint8_t err)
     pause_row();
 }
 
-#ifdef TICKER_PROBE
+#ifdef TICKER_SELFTEST
+/* The portable code's arithmetic on the target (CMOC does byte op byte in
+   8 bits, and the host tests can't see that): fixed cases, typed as OK or
+   BAD, then a count. */
+static const char *const st_date[] = {
+    "Thu, 03 Dec 2026 05:00:00 -0000", "Fri, 04 Dec 2026 11:21:45 -0500",
+    "Fri, 04 Dec 2026 15:32:43 GMT", "Fri, 04 Dec 2026 10:32 EST",
+    "2026-12-04T11:00:12-05:00", "2026-12-03T15:47:14.123Z",
+    "2024-02-29T12:00:00+00:00", "2101-03-01T00:00:00Z", "not a date",
+};
+static const uint32_t st_want[] = {
+    849589200UL, 849716505UL, 849713563UL, 849713520UL, 849715212UL,
+    849628034UL, 762523200UL, 3192393600UL, 0,
+};
+static const char st_hhmm[] = "05:00 UTC";
+static uint8_t st_bad;
+
+static void st_check(const char *what, uint8_t ok)
+{
+    strcpy(scratch, what);
+    strcat(scratch, ok ? " OK" : " BAD");
+    if (!ok)
+        ++st_bad;
+    type_row(scratch, ok ? C_BODY : C_WHO);
+}
+
+static void st_fold(const char *what, const char *in, uint8_t mode, const char *want)
+{
+    char out[40];
+
+    fold_begin(out, sizeof(out) - 1, mode);
+    fold_put(in, (uint16_t) strlen(in));
+    fold_end();
+    st_check(what, !strcmp(out, want));
+}
+
+int main(void)
+{
+    uint8_t  i, n;
+    uint32_t w;
+    uint16_t h;
+    char     t[40];
+
+    scr_init();
+    scr_feed(0);
+    for (i = 0; i < sizeof(st_want) / sizeof(st_want[0]); ++i) {
+        w = date_parse(st_date[i]);
+        strcpy(t, "DATE ");
+        utoa(i, t + 5, 10);
+        st_check(t, w == st_want[i]);
+    }
+    date_hhmm(st_want[0], t);
+    st_check("HHMM", !strcmp(t, st_hhmm));
+    st_fold("ENT", "AT&T &amp; &lt;b&gt; &#039;x&#039;", FOLD_ENT, "AT&T & <b> 'x'");
+    st_fold("HTML", "<p>One.</p><p>Two <em>three</em>.</p>", FOLD_HTML, "One. Two three.");
+    st_fold("IMG", "<img src=\"s\" title=\"Alt &quot;t&quot;\" alt=\"N\"/>", FOLD_IMG,
+            "Alt \"t\"");
+    st_fold("UTF8", "caf\xc3\xa9 \xe2\x80\x9cq\xe2\x80\x9d!", FOLD_ENT, "cafe \"q\"!");
+    strcpy(t, "Stocks fall - again - Reuters");
+    cut_source(t);
+    st_check("CUT", !strcmp(t, "Stocks fall - again"));
+    link_host("https://www.an.dywa.ng/ecc.html", t, 30);
+    st_check("HOST", !strcmp(t, "(an.dywa.ng)"));
+    n = wrap("One two three four five six seven eight nine ten eleven twelve thirteen "
+             "fourteen fifteen sixteen", rows, 3);
+    st_check("WRAP", n == 3 && strlen(rows[0]) <= WRAP_W && strlen(rows[2]) <= WRAP_W);
+    pick_begin(0, 3);
+    pick_add(0, 5);
+    pick_add(1, 9);
+    pick_add(2, 1);
+    pick_add(3, 7);
+    pick_add(4, 3);
+    st_check("PICK", pick_n == 3 && pick_idx[0] == 1 && pick_idx[1] == 3 &&
+                     pick_idx[2] == 0 && pick_newest == 9);
+    h = hash_put(HASH_INIT, "https://example.com/a", 21);
+    st_check("CRC", h == 0x5A83);
+    seen_add(0x12345678UL);
+    st_check("SEEN", seen_has(0x12345678UL) && !seen_has(0x12345679UL));
+    st_check("WAIT", (uint16_t) (VISIT_SECS * FRAMES_PER_SEC) == 1200);
+    strcpy(scratch, "SELFTEST DONE ");
+    utoa(st_bad, scratch + strlen(scratch), 10);
+    strcat(scratch, " BAD");
+    type_row(scratch, C_WHO);
+    pause_row();
+    for (;;)
+        wait_frames(60);
+}
+
+#elif defined(TICKER_PROBE)
 /* M0: can a FujiNet read every feed? One pass, one open each: the name,
    OK, how many items and how long reading their dates took, and the first
    title; or the error. */

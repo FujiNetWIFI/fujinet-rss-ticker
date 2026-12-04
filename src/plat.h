@@ -35,11 +35,11 @@ void     snd_tick(void);        /* a character typed */
 void     snd_chime(void);       /* a new post */
 
 uint16_t plat_frames(void);     /* FRAMES_PER_SEC a second */
-#ifdef __ATARI5200__
-#define  FRAMES_PER_SEC 60
-#else
-extern uint8_t frames_per_sec;  /* 50 on a PAL machine, else 60 */
+#ifdef __ATARI__
+extern uint8_t frames_per_sec;  /* 50 on a PAL 800, else 60 */
 #define  FRAMES_PER_SEC frames_per_sec
+#else
+#define  FRAMES_PER_SEC 60
 #endif
 
 /* Has the key that leaves been pressed since the last call? (The 5200's

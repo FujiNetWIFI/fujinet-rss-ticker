@@ -6,6 +6,9 @@ PRODUCT = rss-ticker
 #   make atari5200    r2r/atari5200/rss-ticker.bin, a 32K cart image (host)
 #   defoogi make atari
 #                     r2r/atari/rss-ticker.com (an XEX) and a bootable .atr
+#   defoogi make coco r2r/coco/rss-ticker.dsk: TICKER.BIN and an AUTOEXEC.BAS
+#                     (10 RUNM"TICKER")
+#                     (CoCo 1, 2 and 3: the VDG's text screen)
 #   make test         src/fold.c, date.c, pick.c on the host, over every
 #                     saved feed in tests/data/feeds
 #   make feeds        regenerate src/gen/feeds.c (tools/feeds.py)
@@ -26,12 +29,12 @@ PRODUCT = rss-ticker
 #   make atari5200 FEED_BASE=http://127.0.0.1:8099/   (the rig's fakefeed)
 # Every build writes src/gen/feeds.c again, so a plain build always has the
 # real URLs.
-PLATFORMS = atari5200 atari
+PLATFORMS = atari5200 atari coco
 
 # SRC_DIRS may use the literal %PLATFORM% token.
 SRC_DIRS = src src/gen src/%PLATFORM% src/%PLATFORM%/gen
 
-ifeq ($(PLATFORM),atari)
+ifneq ($(filter atari coco,$(PLATFORM)),)
   # 5.0.0 is the first release with PARSER_XML; the FujiNet must run
   # firmware from 2026-09-16 (#1557) or later for its XML parser.
   FUJINET_LIB = 5.1.1
@@ -61,13 +64,39 @@ CFLAGS_EXTRA_ATARI = -Os -DSCAN_STOP $(TICKER_DEFS)
 LDFLAGS_EXTRA_ATARI = -C src/atari/ticker.cfg -m r2r/atari/$(PRODUCT).map
 EXECUTABLE_EXTRA_DEPS_ATARI = src/atari/ticker.cfg
 
+# ---- TRS-80 Color Computer (1, 2, 3): the VDG's 32 x 16 text screen with
+# SG4 semigraphics (src/coco/scr.c), CMOC. CMOC has no string.h & co.:
+# src/coco/include has shims (cmoc.h and coco.h hold the functions and the
+# types). -O1: CMOC 0.1.100's -O2 drops index reloads (fujinet-fujiblast).
+# -Wgives-byte: CMOC does byte op byte, small constants included, in 8 bits.
+EXTRA_INCLUDE_COCO = src/coco/include src/coco
+CFLAGS_EXTRA_COCO = -O1 -funsigned-char -Wgives-byte -DWRAP_W=32 -DSCAN_STOP $(TICKER_DEFS)
+# From $0E00, BASIC's program area (free: the ticker never goes back to
+# BASIC): the program and its bss end well under BASIC's stack near $7F00.
+# --limit fails the link past $7800. It loads over the BASIC program that
+# loads it, so AUTOEXEC.BAS is RUNM, which jumps to the program without
+# reading the rest of its line (LOADM:EXEC gives ?SN ERROR: the line is gone).
+LDFLAGS_EXTRA_COCO = --org=0E00 --limit=7800 --lwlink=$(CURDIR)/tools/coco/lwlink-map
+ifeq ($(PLATFORM),coco)
+  # DECB names are 8 characters at most: coco/disk-post copies the program
+  # as TICKER.BIN, with an AUTOEXEC.BAS that runs it
+  DISK_EXECUTABLES :=
+  DISK_EXTRA_DEPS += r2r/coco/$(PRODUCT).bin Makefile
+endif
+
 include mekkogx/toplevel-rules.mk
+
+coco/disk-post::
+	@mkdir -p build
+	printf '10 RUNM"TICKER"\n' > build/autoexec.bas
+	decb copy -0 -a -l -r build/autoexec.bas $(DISK),AUTOEXEC.BAS
+	decb copy -b -2 -r r2r/coco/$(PRODUCT).bin $(DISK),TICKER.BIN
 
 .PHONY: test feeds mast
 
 # the feed table, before every build (mkfeeds.py leaves an unchanged file
 # alone, so nothing rebuilds for nothing)
-$(R2R_DIR)/atari5200/$(MEKKO_TARGET) $(R2R_DIR)/atari/$(MEKKO_TARGET): feeds
+$(R2R_DIR)/atari5200/$(MEKKO_TARGET) $(R2R_DIR)/atari/$(MEKKO_TARGET) $(R2R_DIR)/coco/$(MEKKO_TARGET): feeds
 
 HOST_SRC = src/fold.c src/date.c src/pick.c
 
@@ -88,3 +117,4 @@ feeds:
 
 mast:
 	python3 -I tools/mkmast.py
+	python3 -I tools/cocomast.py
