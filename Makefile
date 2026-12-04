@@ -14,7 +14,8 @@ PRODUCT = rss-ticker
 #                     saved feed in tests/data/feeds
 #   make feeds        regenerate src/gen/feeds.c (tools/feeds.py)
 #   make mast         regenerate the mastheads (Pillow, rsvg-convert): the
-#                     Ataris', the CoCo's and the Adam's
+#                     Ataris', the CoCo's and the Adam's; and the Adam's
+#                     font (src/adam/gen/font.c, tools/adamfont.py)
 #
 # The two Ataris share src/atari: the same ANTIC, GTIA and POKEY at other
 # addresses, and other OS vectors (src/atari/screen.inc, .ifdef
@@ -137,4 +138,5 @@ feeds:
 mast:
 	python3 -I tools/mkmast.py
 	python3 -I tools/cocomast.py
+	python3 -I tools/adamfont.py
 	python3 -I tools/tmsmast.py

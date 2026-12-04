@@ -3,9 +3,10 @@
  *
  *   rows 0-4    the feed's masthead: a 256 x 40 picture, two colours to
  *               each 8-pixel run (gen/mast.c, from tools/tmsmast.py)
- *   rows 5-23   the posts, 32 columns in the Adam's own font (bold), each row in
- *               the colours of its feed's card (bg; title, author or time,
- *               body; the cursor), which it keeps as it scrolls up
+ *   rows 5-23   the posts, 32 columns in the Namco arcade font (lower case
+ *               drawn to match, gen/font.c), each row in the colours of its
+ *               feed's card (bg; title, author or time, body; the cursor),
+ *               which it keeps as it scrolls up
  *
  * Graphics II gives each third of the screen (8 rows) its own 256
  * characters, each with its own 8 pattern bytes and 8 colour bytes. Text is
@@ -52,13 +53,10 @@
 #define CARD_CURSOR     4
 extern const uint8_t adam_card[FEED_COUNT][5];
 extern const uint8_t *const adam_mast[FEED_COUNT];    /* LZ: patterns, colours */
-extern uint8_t font_8x8_coleco_adam_system[];          /* ' '-DEL, 8 bytes each */
+extern const uint8_t adam_font[];                     /* ' '-DEL, 8 bytes each */
 
-/* The Adam's font is 5 pixels wide in 8: made bold (a pixel more to the
-   right of each), it reads better on a TV and fills the row more. */
-static uint8_t bold[96 * 8];
 static const uint8_t cursor_pat[8] = {
-    0xFC, 0xFC, 0xFC, 0xFC, 0xFC, 0xFC, 0xFC, 0x00,    /* a bold glyph's box */
+    0xFE, 0xFE, 0xFE, 0xFE, 0xFE, 0xFE, 0xFE, 0x00,    /* a capital's box */
 };
 
 /* The text, as the rig (emu/adam/screen.py) reads it too: each row's glyphs
@@ -166,7 +164,7 @@ static uint8_t get(uint8_t t, uint8_t g, uint8_t c)
     head[t][b] = s;
     at = (uint16_t) t * VR_THIRD + (uint16_t) s * 8;
     va_addr = VR_PAT + at;
-    va_src = g == G_CURSOR ? cursor_pat : bold + (uint16_t) g * 8;
+    va_src = g == G_CURSOR ? cursor_pat : adam_font + (uint16_t) g * 8;
     va_len = 8;
     va_write();
     va_addr = VR_COL + at;
@@ -311,8 +309,6 @@ void scr_init(void)
     va_val = 0xD0;              /* no sprites */
     va_fill();
 
-    for (i = 0; i < sizeof(bold); ++i)
-        bold[i] = (uint8_t) (font_8x8_coleco_adam_system[i] | font_8x8_coleco_adam_system[i] >> 1);
     cache_init();
     for (i = 0; i < TEXT_ROWS; ++i)
         blank_row(i, BLACK);

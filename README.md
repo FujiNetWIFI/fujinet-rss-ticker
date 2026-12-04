@@ -230,9 +230,10 @@ rows 5-23  the posts, 32 columns, each row in its feed's colours (the
            it scrolls up
 ```
 
-- **Font:** the Adam's own (z88dk's `font_8x8_coleco_adam_system`), in upper
-  and lower case, made bold: its 5-pixel letters in 8-pixel cells read thin
-  and far apart on a TV.
+- **Font:** the Namco arcade font that the other Adam FujiNet games use
+  (fujinet-5cardstud's), which has capitals only. Its lower case is drawn to
+  match, after the NES promo's: x-height on rows 2-6, descenders on rows 6-7.
+  `tools/adamfont.py` holds both and writes `src/adam/gen/font.c`.
 - **Scrolling:** the TMS can't fine-scroll, so a new row moves the text up a
   whole row, at once. Graphics II gives each third of the screen its own 256
   characters, so `src/adam/scr.c` keeps a cache per third of the (letter,
@@ -294,8 +295,8 @@ in `tools/looks.py` where that's wrong). Greys go to black, grey or white by
 how light they are, as the nearest colour of a dark grey is green. A run of
 8 pixels with more than two colours keeps the pair that draws it best. They
 pack to 11K with the same LZ77 code, unpacked by `src/adam/vdp.asm`.
-`make mast` also writes `docs/adam-mastheads.png`, in the Adam's font made
-bold (from z88dk's `font_8x8_coleco_adam_system.bin`).
+`make mast` also writes `docs/adam-mastheads.png`, with sample rows in the
+Adam's font (`tools/adamfont.py`).
 
 ![The Adam mastheads](docs/adam-mastheads.png)
 

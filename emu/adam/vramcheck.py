@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""vramcheck.py OUT MAP [FONT] -- does the Adam's screen show what
+"""vramcheck.py OUT MAP -- does the Adam's screen show what
 src/adam/scr.c thinks it does? For every dump in OUT/dump, each text cell of
 the name table shown (R2) must point at a slot of its third whose pattern
-is the shadow's glyph (the Adam's font made bold) and whose colours are the
+is the shadow's glyph (tools/adamfont.py) and whose colours are the
 shadow's colour, the cursor's cell aside. Prints the cells that don't, a
 line per dump, and exits 1 if any.
 """
@@ -11,11 +11,12 @@ import os
 import re
 import sys
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "tools"))
+import adamfont  # noqa: E402
+
 COLS, TOP, ROWS = 32, 5, 19
 G_CURSOR = 96
-FONT = os.path.expanduser("~/Workspace/z88dk/libsrc/font/font_8x8/"
-                          "font_8x8_coleco_adam_system.bin")
-CURSOR = bytes([0xFC] * 7 + [0])
+CURSOR = bytes([0xFE] * 7 + [0])
 
 
 def symbols(path):
@@ -29,8 +30,7 @@ def symbols(path):
 
 def main():
     out, mp = sys.argv[1], sys.argv[2]
-    font = open(sys.argv[3] if len(sys.argv) > 3 else FONT, "rb").read()
-    bold = bytes(b | b >> 1 for b in font)
+    font = adamfont.font()
     sym = symbols(mp)
     bad_dumps = 0
     names = sorted(n for n in os.listdir(os.path.join(out, "dump")) if n.endswith(".ram"))
@@ -59,7 +59,7 @@ def main():
                     if pat != CURSOR:
                         bad.append((r, x, "cursor"))
                     continue
-                want = bold[g * 8:g * 8 + 8] if g < 96 else CURSOR
+                want = font[g * 8:g * 8 + 8] if g < 96 else CURSOR
                 if g == 0:
                     ok = not any(pat) and all(b & 15 == c & 15 for b in col)
                 else:
