@@ -1,0 +1,358 @@
+<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"
+	xmlns:content="http://purl.org/rss/1.0/modules/content/"
+	xmlns:wfw="http://wellformedweb.org/CommentAPI/"
+	xmlns:dc="http://purl.org/dc/elements/1.1/"
+	xmlns:atom="http://www.w3.org/2005/Atom"
+	xmlns:sy="http://purl.org/rss/1.0/modules/syndication/"
+	xmlns:slash="http://purl.org/rss/1.0/modules/slash/"
+	>
+
+<channel>
+	<title>CSS-Tricks</title>
+	<atom:link href="https://css-tricks.com/feed/" rel="self" type="application/rss+xml" />
+	<link>https://css-tricks.com</link>
+	<description>A learning community for front-end designers and developers</description>
+	<lastBuildDate>Fri, 04 Dec 2026 14:58:15 +0000</lastBuildDate>
+	<language>en-US</language>
+	<sy:updatePeriod>
+	hourly	</sy:updatePeriod>
+	<sy:updateFrequency>
+	1	</sy:updateFrequency>
+	<generator>https://wordpress.org/?v=7.1.5</generator>
+
+<image>
+	<url>https://css-tricks.com/wp-content/uploads/2021/07/star-100x100.png</url>
+	<title>CSS-Tricks</title>
+	<link>https://css-tricks.com</link>
+	<width>32</width>
+	<height>32</height>
+</image> 
+<site xmlns="com-wordpress:feed-additions:1">45537868</site>	<item>
+		<title>Strings in text-overflow: A Win for Truncated Text</title>
+		<link>https://css-tricks.com/css-text-overflow-strings/</link>
+					<comments>https://css-tricks.com/css-text-overflow-strings/#comments</comments>
+		
+		<dc:creator><![CDATA[Daniel Schwarz]]></dc:creator>
+		<pubDate>Fri, 04 Dec 2026 14:58:11 +0000</pubDate>
+				<category><![CDATA[Articles]]></category>
+		<category><![CDATA[text-overflow]]></category>
+		<category><![CDATA[typography]]></category>
+		<guid isPermaLink="false">https://css-tricks.com/?p=398723</guid>
+
+					<description><![CDATA[<p>What does <code>text-overflow: &#60;string&#62;</code> do, exactly? Well, <code>text-overflow: ellipsis</code> adds an ellipsis (…) to the end of the line box, replacing however many characters it takes up. </p>
+<hr />
+<p><small><a rel="nofollow" href="https://css-tricks.com/css-text-overflow-strings/">Strings in text-overflow:&lt;string&gt; A Win for Truncated Text&lt;/string&gt;</a> originally handwritten and published with love on <a rel="nofollow" href="https://css-tricks.com">CSS-Tricks</a>. You should really <a href="https://css-tricks.com/newsletters/">get the newsletter</a> as well.</p>
+]]></description>
+		
+					<wfw:commentRss>https://css-tricks.com/css-text-overflow-strings/feed/</wfw:commentRss>
+			<slash:comments>1</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">398723</post-id>	</item>
+		<item>
+		<title>translate3d()</title>
+		<link>https://css-tricks.com/almanac/functions/t/translate3d/</link>
+		
+		<dc:creator><![CDATA[Gabriel Shoyombo]]></dc:creator>
+		<pubDate>Thu, 03 Dec 2026 16:26:16 +0000</pubDate>
+				<guid isPermaLink="false">https://css-tricks.com/?page_id=394943</guid>
+
+					<description><![CDATA[<p>The <code>translate3d()</code> transform function moves an element in a three-dimensional space along the x, y, and z axes.</p>
+<hr />
+<p><small><a rel="nofollow" href="https://css-tricks.com/almanac/functions/t/translate3d/">translate3d()</a> originally handwritten and published with love on <a rel="nofollow" href="https://css-tricks.com">CSS-Tricks</a>. You should really <a href="https://css-tricks.com/newsletters/">get the newsletter</a> as well.</p>
+]]></description>
+		
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">394943</post-id>	</item>
+		<item>
+		<title>Expanded Font Fallbacks</title>
+		<link>https://css-tricks.com/expanded-font-fallbacks/</link>
+					<comments>https://css-tricks.com/expanded-font-fallbacks/#comments</comments>
+		
+		<dc:creator><![CDATA[Geoff Graham]]></dc:creator>
+		<pubDate>Wed, 02 Dec 2026 15:03:43 +0000</pubDate>
+				<category><![CDATA[Articles]]></category>
+		<category><![CDATA[font-face]]></category>
+		<category><![CDATA[typography]]></category>
+		<guid isPermaLink="false">https://css-tricks.com/?p=396152</guid>
+
+					<description><![CDATA[<p class="wp-block-paragraph">I&#8217;m replacing the heading font in a project with a new variable file. Easy enough to register the new font with <code>@font-face</code> right?</p>
+<pre rel="CSS" class="wp-block-csstricks-code-block language-css" data-line=""><code markup="tt">@font-face {
+  font-family: "NewFont";
+  src: url("./fonts/NewFont-Variable.woff2") format("woff2") tech(variations);
+  font-display: swap;
+  font-weight: 200 700;
+}</code></pre>
+<p class="wp-block-paragraph">It&#8217;s declared on &#8230;</p>
+<hr />
+<p><small><a rel="nofollow" href="https://css-tricks.com/expanded-font-fallbacks/">Expanded Font Fallbacks</a> originally handwritten and published with love on <a rel="nofollow" href="https://css-tricks.com">CSS-Tricks</a>. You should really <a href="https://css-tricks.com/newsletters/">get the newsletter</a> as well.</p>
+]]></description>
+		
+					<wfw:commentRss>https://css-tricks.com/expanded-font-fallbacks/feed/</wfw:commentRss>
+			<slash:comments>3</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">396152</post-id>	</item>
+		<item>
+		<title>alpha()</title>
+		<link>https://css-tricks.com/almanac/functions/a/alpha/</link>
+		
+		<dc:creator><![CDATA[Geoff Graham]]></dc:creator>
+		<pubDate>Tue, 01 Dec 2026 17:39:54 +0000</pubDate>
+				<guid isPermaLink="false">https://css-tricks.com/?page_id=398844</guid>
+
+					<description><![CDATA[<p>The CSS <code>alpha()</code> function takes a relative color and adds transparency to it.</p>
+<hr />
+<p><small><a rel="nofollow" href="https://css-tricks.com/almanac/functions/a/alpha/">alpha()</a> originally handwritten and published with love on <a rel="nofollow" href="https://css-tricks.com">CSS-Tricks</a>. You should really <a href="https://css-tricks.com/newsletters/">get the newsletter</a> as well.</p>
+]]></description>
+		
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">398844</post-id>	</item>
+		<item>
+		<title>CSS timeline-scope: One Scroll, Multiple Carousels</title>
+		<link>https://css-tricks.com/css-timeline-scope-multiple-carousels/</link>
+					<comments>https://css-tricks.com/css-timeline-scope-multiple-carousels/#comments</comments>
+		
+		<dc:creator><![CDATA[Preethi]]></dc:creator>
+		<pubDate>Mon, 30 Nov 2026 14:51:09 +0000</pubDate>
+				<category><![CDATA[Articles]]></category>
+		<category><![CDATA[animation]]></category>
+		<category><![CDATA[carousel]]></category>
+		<category><![CDATA[Scroll Driven Animation]]></category>
+		<guid isPermaLink="false">https://css-tricks.com/?p=395601</guid>
+
+					<description><![CDATA[<p>When an element tracks a timeline, like a scroll timeline or view timeline, that timeline can drive an animation in any of the parent element’s children or descendants because they’re all in scope. One scroll, many elements.</p>
+<hr />
+<p><small><a rel="nofollow" href="https://css-tricks.com/css-timeline-scope-multiple-carousels/">CSS timeline-scope: One Scroll, Multiple Carousels</a> originally handwritten and published with love on <a rel="nofollow" href="https://css-tricks.com">CSS-Tricks</a>. You should really <a href="https://css-tricks.com/newsletters/">get the newsletter</a> as well.</p>
+]]></description>
+		
+					<wfw:commentRss>https://css-tricks.com/css-timeline-scope-multiple-carousels/feed/</wfw:commentRss>
+			<slash:comments>3</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">395601</post-id>	</item>
+		<item>
+		<title>Using light-dark() without getting caught out</title>
+		<link>https://css-tricks.com/using-light-dark-without-getting-caught-out/</link>
+					<comments>https://css-tricks.com/using-light-dark-without-getting-caught-out/#comments</comments>
+		
+		<dc:creator><![CDATA[Geoff Graham]]></dc:creator>
+		<pubDate>Fri, 27 Nov 2026 16:01:31 +0000</pubDate>
+				<category><![CDATA[Links]]></category>
+		<category><![CDATA[light-dark()]]></category>
+		<category><![CDATA[performance]]></category>
+		<guid isPermaLink="false">https://css-tricks.com/?p=398761</guid>
+
+					<description><![CDATA[<p>I honestly hadn't thought about "getting caught" by <code>light-dark()</code> — particularly when leaning heavily on it for this site — but Martin Underhill explains the user and rendering considerations, making me reflect on my choices as well.</p>
+<hr />
+<p><small><a rel="nofollow" href="https://css-tricks.com/using-light-dark-without-getting-caught-out/">Using light-dark() without getting caught out</a> originally handwritten and published with love on <a rel="nofollow" href="https://css-tricks.com">CSS-Tricks</a>. You should really <a href="https://css-tricks.com/newsletters/">get the newsletter</a> as well.</p>
+]]></description>
+		
+					<wfw:commentRss>https://css-tricks.com/using-light-dark-without-getting-caught-out/feed/</wfw:commentRss>
+			<slash:comments>3</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">398761</post-id>	</item>
+		<item>
+		<title>RSS Club: Preview Art-Directed Scrollytelling Article</title>
+		<link>https://css-tricks.com/rss-club-preview-art-directed-scrollytelling-article/</link>
+					<comments>https://css-tricks.com/rss-club-preview-art-directed-scrollytelling-article/#respond</comments>
+		
+		<dc:creator><![CDATA[Geoff Graham]]></dc:creator>
+		<pubDate>Wed, 25 Nov 2026 15:32:42 +0000</pubDate>
+				<category><![CDATA[RSS Club]]></category>
+		<category><![CDATA[Scroll Driven Animation]]></category>
+		<guid isPermaLink="false">https://css-tricks.com/?p=398743</guid>
+
+					<description><![CDATA[<p class="wp-block-paragraph">Hey folks! I&#8217;m just so dang excited about this little project I&#8217;m working on with long-time author <a href="https://css-tricks.com/author/leemeyer/">Lee Meyer</a> that I had to share it with you before it goes out.</p>
+<p class="wp-block-paragraph">We&#8217;re going full 2013-meets-2026 with an art-directed piece that &#8230;</p>
+<hr />
+<p><small><a rel="nofollow" href="https://css-tricks.com/rss-club-preview-art-directed-scrollytelling-article/">RSS Club: Preview Art-Directed Scrollytelling Article</a> originally handwritten and published with love on <a rel="nofollow" href="https://css-tricks.com">CSS-Tricks</a>. You should really <a href="https://css-tricks.com/newsletters/">get the newsletter</a> as well.</p>
+]]></description>
+		
+					<wfw:commentRss>https://css-tricks.com/rss-club-preview-art-directed-scrollytelling-article/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		<enclosure url="https://css-tricks.com/wp-content/uploads/2026/11/remix-scroll.mp4" length="15516421" type="video/mp4" />
+
+		<post-id xmlns="com-wordpress:feed-additions:1">398743</post-id>	</item>
+		<item>
+		<title>Style Queries as Conditional Modifiers</title>
+		<link>https://css-tricks.com/css-style-queries-as-conditional-modifiers/</link>
+					<comments>https://css-tricks.com/css-style-queries-as-conditional-modifiers/#respond</comments>
+		
+		<dc:creator><![CDATA[Kevin Powell]]></dc:creator>
+		<pubDate>Wed, 25 Nov 2026 14:06:34 +0000</pubDate>
+				<category><![CDATA[Articles]]></category>
+		<category><![CDATA[layout]]></category>
+		<category><![CDATA[Style Queries]]></category>
+		<guid isPermaLink="false">https://css-tricks.com/?p=398126</guid>
+
+					<description><![CDATA[<p>Where style queries shine is when the condition and the styles need to live in different places, or when one condition needs to affect several things at once: components that keep working, and adapt sensibly, no matter where they end up.</p>
+<hr />
+<p><small><a rel="nofollow" href="https://css-tricks.com/css-style-queries-as-conditional-modifiers/">Style Queries as Conditional Modifiers</a> originally handwritten and published with love on <a rel="nofollow" href="https://css-tricks.com">CSS-Tricks</a>. You should really <a href="https://css-tricks.com/newsletters/">get the newsletter</a> as well.</p>
+]]></description>
+		
+					<wfw:commentRss>https://css-tricks.com/css-style-queries-as-conditional-modifiers/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		<enclosure url="https://css-tricks.com/wp-content/uploads/2026/11/20261116-1529-04.2595129.mp4" length="5847089" type="video/mp4" />
+<enclosure url="https://css-tricks.com/wp-content/uploads/2026/11/20261116-1805-50.4019984.mp4" length="3314702" type="video/mp4" />
+<enclosure url="https://css-tricks.com/wp-content/uploads/2026/11/20261116-1806-51.3692784.mp4" length="5460479" type="video/mp4" />
+
+		<post-id xmlns="com-wordpress:feed-additions:1">398126</post-id>	</item>
+		<item>
+		<title>Using Fallbacks for a Robust Front-End</title>
+		<link>https://css-tricks.com/using-frontend-fallbacks/</link>
+					<comments>https://css-tricks.com/using-frontend-fallbacks/#comments</comments>
+		
+		<dc:creator><![CDATA[Steve Frenzel]]></dc:creator>
+		<pubDate>Mon, 23 Nov 2026 14:21:44 +0000</pubDate>
+				<category><![CDATA[Articles]]></category>
+		<category><![CDATA[cross-browser]]></category>
+		<category><![CDATA[ux]]></category>
+		<guid isPermaLink="false">https://css-tricks.com/?p=396490</guid>
+
+					<description><![CDATA[<p>It’s important to use fallbacks to build a robust front end, either to quietly and discreetly avoid the error or to communicate it to our users.</p>
+<hr />
+<p><small><a rel="nofollow" href="https://css-tricks.com/using-frontend-fallbacks/">Using Fallbacks for a Robust Front-End</a> originally handwritten and published with love on <a rel="nofollow" href="https://css-tricks.com">CSS-Tricks</a>. You should really <a href="https://css-tricks.com/newsletters/">get the newsletter</a> as well.</p>
+]]></description>
+		
+					<wfw:commentRss>https://css-tricks.com/using-frontend-fallbacks/feed/</wfw:commentRss>
+			<slash:comments>5</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">396490</post-id>	</item>
+		<item>
+		<title>Dev Material Archive</title>
+		<link>https://css-tricks.com/dev-material-archive/</link>
+					<comments>https://css-tricks.com/dev-material-archive/#comments</comments>
+		
+		<dc:creator><![CDATA[Geoff Graham]]></dc:creator>
+		<pubDate>Mon, 23 Nov 2026 14:18:50 +0000</pubDate>
+				<category><![CDATA[Links]]></category>
+		<category><![CDATA[resource]]></category>
+		<guid isPermaLink="false">https://css-tricks.com/?p=398239</guid>
+
+					<description><![CDATA[<p class="wp-block-paragraph">A new <a href="https://dev-archive.org" rel="nofollow noopener">resource resurrecting lost web-dev articles and posts</a>:</p>
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+<p class="wp-block-paragraph">This is an archive of written articles about web development, web design, and web accessibility that once existed on the World Wide Web and which would otherwise be lost to </p>
+</blockquote>
+<p>&#8230;</p>
+<hr />
+<p><small><a rel="nofollow" href="https://css-tricks.com/dev-material-archive/">Dev Material Archive</a> originally handwritten and published with love on <a rel="nofollow" href="https://css-tricks.com">CSS-Tricks</a>. You should really <a href="https://css-tricks.com/newsletters/">get the newsletter</a> as well.</p>
+]]></description>
+		
+					<wfw:commentRss>https://css-tricks.com/dev-material-archive/feed/</wfw:commentRss>
+			<slash:comments>3</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">398239</post-id>	</item>
+		<item>
+		<title>Andy Clarke answers six questions about Standout Designs for the Web</title>
+		<link>https://css-tricks.com/andy-clarke-standout-designs-for-the-web-interview/</link>
+					<comments>https://css-tricks.com/andy-clarke-standout-designs-for-the-web-interview/#comments</comments>
+		
+		<dc:creator><![CDATA[Geoff Graham]]></dc:creator>
+		<pubDate>Fri, 20 Nov 2026 15:03:47 +0000</pubDate>
+				<category><![CDATA[Articles]]></category>
+		<guid isPermaLink="false">https://css-tricks.com/?p=397535</guid>
+
+					<description><![CDATA[<p class="wp-block-paragraph">Web designer, author, and <a href="https://stuffandnonsense.co.uk" rel="nofollow noopener">Stuff &#38; Nonsense</a> founder Andy Clarke has released <em><a href="/product/standout-web-design-for-the-web/">Standout Designs for the Web</a></em>, a new e-book that encourages designers to move beyond familiar templates and conventional layouts to create more personality-driven websites.</p>
+<p class="wp-block-paragraph">The book draws &#8230;</p>
+<hr />
+<p><small><a rel="nofollow" href="https://css-tricks.com/andy-clarke-standout-designs-for-the-web-interview/">Andy Clarke answers six questions about Standout Designs for the Web</a> originally handwritten and published with love on <a rel="nofollow" href="https://css-tricks.com">CSS-Tricks</a>. You should really <a href="https://css-tricks.com/newsletters/">get the newsletter</a> as well.</p>
+]]></description>
+		
+					<wfw:commentRss>https://css-tricks.com/andy-clarke-standout-designs-for-the-web-interview/feed/</wfw:commentRss>
+			<slash:comments>1</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">397535</post-id>	</item>
+		<item>
+		<title>scroll-state()</title>
+		<link>https://css-tricks.com/almanac/functions/s/scroll-state/</link>
+		
+		<dc:creator><![CDATA[John Rhea]]></dc:creator>
+		<pubDate>Thu, 19 Nov 2026 14:57:54 +0000</pubDate>
+				<guid isPermaLink="false">https://css-tricks.com/?page_id=397984</guid>
+
+					<description><![CDATA[<p>The CSS scroll-state() query, surprisingly, has nothing to do with whether you’re doom-scrolling in a state of existential dread. It does, however, allow you to change the CSS used based on scrolling behavior.</p>
+<hr />
+<p><small><a rel="nofollow" href="https://css-tricks.com/almanac/functions/s/scroll-state/">scroll-state()</a> originally handwritten and published with love on <a rel="nofollow" href="https://css-tricks.com">CSS-Tricks</a>. You should really <a href="https://css-tricks.com/newsletters/">get the newsletter</a> as well.</p>
+]]></description>
+		
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">397984</post-id>	</item>
+		<item>
+		<title>When Everything Has Changed, What Do We Do Next?</title>
+		<link>https://css-tricks.com/when-everything-has-changed/</link>
+					<comments>https://css-tricks.com/when-everything-has-changed/#comments</comments>
+		
+		<dc:creator><![CDATA[Andy Bell]]></dc:creator>
+		<pubDate>Wed, 18 Nov 2026 14:55:21 +0000</pubDate>
+				<category><![CDATA[Articles]]></category>
+		<category><![CDATA[artificial intelligence]]></category>
+		<category><![CDATA[opinion]]></category>
+		<guid isPermaLink="false">https://css-tricks.com/?p=398054</guid>
+
+					<description><![CDATA[<p class="wp-block-paragraph">It&#8217;s been a&#8230; year, huh? I think the most common emoji I&#8217;ve seen this year is &#8220;Face with Bags Under Eyes&#8221; (&#x1fae9;) and that says a lot. One thing is for sure: the industry we make a living in is &#8230;</p>
+<hr />
+<p><small><a rel="nofollow" href="https://css-tricks.com/when-everything-has-changed/">When Everything Has Changed, What Do We Do Next?</a> originally handwritten and published with love on <a rel="nofollow" href="https://css-tricks.com">CSS-Tricks</a>. You should really <a href="https://css-tricks.com/newsletters/">get the newsletter</a> as well.</p>
+]]></description>
+		
+					<wfw:commentRss>https://css-tricks.com/when-everything-has-changed/feed/</wfw:commentRss>
+			<slash:comments>14</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">398054</post-id>	</item>
+		<item>
+		<title>Staggering Scroll-Driven Animations with animation-range-start</title>
+		<link>https://css-tricks.com/staggering-scroll-driven-animations-with-animation-range-start/</link>
+					<comments>https://css-tricks.com/staggering-scroll-driven-animations-with-animation-range-start/#comments</comments>
+		
+		<dc:creator><![CDATA[Lee Meyer]]></dc:creator>
+		<pubDate>Mon, 16 Nov 2026 16:47:05 +0000</pubDate>
+				<category><![CDATA[Articles]]></category>
+		<category><![CDATA[scroll animations]]></category>
+		<category><![CDATA[Scroll Driven Animation]]></category>
+		<guid isPermaLink="false">https://css-tricks.com/?p=395816</guid>
+
+					<description><![CDATA[<p>Imagine a CSS karaoke machine that displays a ball bouncing on text that incrementally highlights, based on progress through via speech recognition and running that kind of animation as a single predictable, holistic effect driven by one progress value.</p>
+<hr />
+<p><small><a rel="nofollow" href="https://css-tricks.com/staggering-scroll-driven-animations-with-animation-range-start/">Staggering Scroll-Driven Animations with animation-range-start</a> originally handwritten and published with love on <a rel="nofollow" href="https://css-tricks.com">CSS-Tricks</a>. You should really <a href="https://css-tricks.com/newsletters/">get the newsletter</a> as well.</p>
+]]></description>
+		
+					<wfw:commentRss>https://css-tricks.com/staggering-scroll-driven-animations-with-animation-range-start/feed/</wfw:commentRss>
+			<slash:comments>2</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">395816</post-id>	</item>
+		<item>
+		<title>10 Big Ol&#8217; 2027 Black Friday Deals</title>
+		<link>https://css-tricks.com/2027-front-end-black-friday-deals/</link>
+					<comments>https://css-tricks.com/2027-front-end-black-friday-deals/#comments</comments>
+		
+		<dc:creator><![CDATA[Geoff Graham]]></dc:creator>
+		<pubDate>Fri, 13 Nov 2026 14:05:24 +0000</pubDate>
+				<category><![CDATA[Articles]]></category>
+		<category><![CDATA[education]]></category>
+		<guid isPermaLink="false">https://css-tricks.com/?p=397800</guid>
+
+					<description><![CDATA[<p>A big ol' roundup of Black Friday deals on front-end courses from the best independent publishers and educators in the business.</p>
+<hr />
+<p><small><a rel="nofollow" href="https://css-tricks.com/2027-front-end-black-friday-deals/">10 Big Ol&#8217; 2027 Black Friday Deals</a> originally handwritten and published with love on <a rel="nofollow" href="https://css-tricks.com">CSS-Tricks</a>. You should really <a href="https://css-tricks.com/newsletters/">get the newsletter</a> as well.</p>
+]]></description>
+		
+					<wfw:commentRss>https://css-tricks.com/2027-front-end-black-friday-deals/feed/</wfw:commentRss>
+			<slash:comments>1</slash:comments>
+		
+		
+		<post-id xmlns="com-wordpress:feed-additions:1">397800</post-id>	</item>
+	</channel>
+</rss>
+
+<!-- plugin=object-cache-pro client=phpredis metric#hits=7441 metric#misses=128 metric#hit-ratio=98.3 metric#bytes=6577729 metric#prefetches=363 metric#store-reads=38 metric#store-writes=2 metric#store-hits=369 metric#store-misses=124 metric#sql-queries=29 metric#ms-total=564.30 metric#ms-cache=28.01 metric#ms-cache-avg=0.7183 metric#ms-cache-ratio=5.0 -->

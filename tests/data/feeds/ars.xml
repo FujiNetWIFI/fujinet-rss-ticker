@@ -1,0 +1,854 @@
+<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:sy="http://purl.org/rss/1.0/modules/syndication/" xmlns:slash="http://purl.org/rss/1.0/modules/slash/" xmlns:media="http://search.yahoo.com/mrss/" >
+    <channel>
+        <title>Ars Technica</title>
+        <atom:link href="https://arstechnica.com/feed/" rel="self" type="application/rss+xml" />
+        <link>https://arstechnica.com</link>
+        <description>Serving the Technologist since 1998. News, reviews, and analysis.</description>
+        <lastBuildDate>Fri, 04 Dec 2026 16:38:21 +0000</lastBuildDate>
+        <language>en-US</language>
+        <sy:updatePeriod>
+            hourly        </sy:updatePeriod>
+        <sy:updateFrequency>
+            1        </sy:updateFrequency>
+        
+<image>
+	<url>https://cdn.arstechnica.net/wp-content/uploads/2016/10/cropped-ars-logo-512_480-60x60.png</url>
+	<title>Ars Technica</title>
+	<link>https://arstechnica.com</link>
+	<width>32</width>
+	<height>32</height>
+</image> 
+            <item>
+                <title>Rocket Report: Iran phones a friend for ICBMs; Amazon shores up launch capacity</title>
+                <link>https://arstechnica.com/space/2026/12/rocket-report-iran-phones-a-friend-for-icbms-amazon-shores-up-launch-capacity/</link>
+                                    <comments>https://arstechnica.com/space/2026/12/rocket-report-iran-phones-a-friend-for-icbms-amazon-shores-up-launch-capacity/#comments</comments>
+                
+                <dc:creator>
+                    <![CDATA[Stephen Clark]]>
+                </dc:creator>
+                <pubDate>Fri, 04 Dec 2026 16:16:49 +0000</pubDate>
+                		<category><![CDATA[Space]]></category>
+		<category><![CDATA[Amazon]]></category>
+		<category><![CDATA[blue origin]]></category>
+		<category><![CDATA[china]]></category>
+		<category><![CDATA[falcon 9]]></category>
+		<category><![CDATA[india]]></category>
+		<category><![CDATA[isar aerospace]]></category>
+		<category><![CDATA[launch]]></category>
+		<category><![CDATA[long march 2f]]></category>
+		<category><![CDATA[new glenn]]></category>
+		<category><![CDATA[PSLV]]></category>
+		<category><![CDATA[rocket report]]></category>
+		<category><![CDATA[russia]]></category>
+		<category><![CDATA[shenzhou]]></category>
+		<category><![CDATA[soyuz]]></category>
+		<category><![CDATA[spacex]]></category>
+                <guid isPermaLink="true">https://arstechnica.com/space/2026/12/rocket-report-iran-phones-a-friend-for-icbms-amazon-shores-up-launch-capacity/</guid>
+
+                                    <description>
+                        <![CDATA[Northrop Grumman continues relying on SpaceX to launch its Cygnus cargo ship to the ISS.]]>
+                    </description>
+                                                                <content:encoded>
+                            <![CDATA[<p>Welcome to Edition 9.21 of the Rocket Report! We're back with plenty of news after a hearty Thanksgiving.</p>
+<p>Amazon is moving to shore up launch capacity for its satellite broadband network after United Launch Alliance's Vulcan rocket failed last month. Germany's Isar Aerospace is chasing higher ambitions with a new launch pad and a new rocket. And there's news on the intersection of Russian rockets and Russia's role in two wars.</p>
+<p>We also note one of the <a href="https://x.com/astro_anil/status/2127078004064940254?a=flb0DGFWgsMbPhd6_X4&amp;s=20">most unique launch photos</a> ever taken. NASA astronaut Anil Menon caught a glimpse from the International Space Station of a SpaceX Falcon 9 rocket shortly after liftoff from Cape Canaveral, Florida, on the way to the complex with a Cygnus cargo ship.</p><p><a href="https://arstechnica.com/space/2026/12/rocket-report-iran-phones-a-friend-for-icbms-amazon-shores-up-launch-capacity/">Read full article</a></p>
+<p><a href="https://arstechnica.com/space/2026/12/rocket-report-iran-phones-a-friend-for-icbms-amazon-shores-up-launch-capacity/#comments">Comments</a></p>
+]]>
+                        </content:encoded>
+                                    
+                                    <slash:comments>5</slash:comments>
+                
+                
+                <media:content url="https://cdn.arstechnica.net/wp-content/uploads/2026/12/aniil_f9-1152x648-1796399244.jpg" type="image/jpeg" medium="image" width="1152" height="648">
+<media:thumbnail url="https://cdn.arstechnica.net/wp-content/uploads/2026/12/aniil_f9-500x500.jpg" width="500" height="500" />
+<media:credit>NASA/Anil Menon</media:credit><media:text>This photograph from NASA astronaut Anil Menon shows SpaceX's Falcon 9 rocket shortly after liftoff from Cape Canaveral, Florida, with a Cygnus supply ship. Menon took the photo from a perch on the International Space Station, the mission's destination, as it flew more than 200 miles overhead.</media:text></media:content>
+            </item>
+                    <item>
+                <title>An unprecedented El Niño is making a bad climate situation worse</title>
+                <link>https://arstechnica.com/science/2026/12/record-breaking-el-nino-could-wreak-havoc-well-into-2027/</link>
+                                    <comments>https://arstechnica.com/science/2026/12/record-breaking-el-nino-could-wreak-havoc-well-into-2027/#comments</comments>
+                
+                <dc:creator>
+                    <![CDATA[Georgina Gustin, Inside Climate News]]>
+                </dc:creator>
+                <pubDate>Fri, 04 Dec 2026 14:59:01 +0000</pubDate>
+                		<category><![CDATA[Science]]></category>
+		<category><![CDATA[climate change]]></category>
+		<category><![CDATA[El Niño]]></category>
+		<category><![CDATA[global warming]]></category>
+		<category><![CDATA[syndication]]></category>
+		<category><![CDATA[WMO]]></category>
+                <guid isPermaLink="true">https://arstechnica.com/science/2026/12/record-breaking-el-nino-could-wreak-havoc-well-into-2027/</guid>
+
+                                    <description>
+                        <![CDATA[The weather pattern could push nearly 50 million more people into food insecurity.]]>
+                    </description>
+                                                                <content:encoded>
+                            <![CDATA[<p>The World Meteorological Organization said Thursday that the record-breaking “super” El Niño, which has already stoked temperatures and natural disasters around the world, will continue well into next year, longer than previously projected.</p>
+<p>The weather phenomenon has already ushered extreme drought to parts of South America, fanned wildfires across a huge swath of Indonesia’s peatlands, and unleashed flooding and <a href="https://insideclimatenews.org/news/26112026/california-endures-historic-coastal-flooding-waves-thanksgiving/">dangerously elevated seas</a> from California to Peru. Its impacts will peak over the next month, but will likely continue well into May of 2027.</p>
+<p>“There is nothing higher in WMO classifications than ‘very strong’ but it is quite clear that we are running out of superlatives for this event,” said WMO Secretary-General Celeste Saulo in a <a href="https://wmo.int/news/media-centre/record-breaking-el-nino-set-continue-until-least-march-2027">statement released</a> Thursday.</p><p><a href="https://arstechnica.com/science/2026/12/record-breaking-el-nino-could-wreak-havoc-well-into-2027/">Read full article</a></p>
+<p><a href="https://arstechnica.com/science/2026/12/record-breaking-el-nino-could-wreak-havoc-well-into-2027/#comments">Comments</a></p>
+]]>
+                        </content:encoded>
+                                    
+                                    <slash:comments>38</slash:comments>
+                
+                
+                <media:content url="https://cdn.arstechnica.net/wp-content/uploads/2017/10/12308593123_9123082aa1_k-1152x648.jpg" type="image/jpeg" medium="image" width="1152" height="648">
+<media:thumbnail url="https://cdn.arstechnica.net/wp-content/uploads/2017/10/12308593123_9123082aa1_k-500x500.jpg" width="500" height="500" />
+<media:credit>Bob Nichols, USDA</media:credit></media:content>
+            </item>
+                    <item>
+                <title>Win hardware, collectibles, and more in the 2026 Ars Technica Charity Drive</title>
+                <link>https://arstechnica.com/gaming/2026/12/win-hardware-collectibles-and-more-in-the-2026-ars-technica-charity-drive/</link>
+                                    <comments>https://arstechnica.com/gaming/2026/12/win-hardware-collectibles-and-more-in-the-2026-ars-technica-charity-drive/#comments</comments>
+                
+                <dc:creator>
+                    <![CDATA[Kyle Orland]]>
+                </dc:creator>
+                <pubDate>Fri, 04 Dec 2026 12:00:10 +0000</pubDate>
+                		<category><![CDATA[Features]]></category>
+		<category><![CDATA[Gaming]]></category>
+		<category><![CDATA[charity drive]]></category>
+                <guid isPermaLink="true">https://arstechnica.com/gaming/2026/12/win-hardware-collectibles-and-more-in-the-2026-ars-technica-charity-drive/</guid>
+
+                                    <description>
+                        <![CDATA[Help yourself to prizes by helping us raise money for good causes.]]>
+                    </description>
+                                                                <content:encoded>
+                            <![CDATA[<p>It's once again that special time of year when we give you a chance to do well by doing good. That's right—it's the 2026 edition of our annual Charity Drive.</p>
+<p>Every year <a href="http://arstechnica.com/gaming/2007/11/the-opposable-thumbs-childs-play-giveaway-you-donate-we-give-you-stuff/">since 2007</a>, we've encouraged readers to give to <a href="https://childsplaycharity.org/">Penny Arcade's Child's Play charity</a>, which provides toys and games to kids being treated in hospitals around the world. In recent years, we've added the <a href="https://supporters.eff.org/donate/">Electronic Frontier Foundation</a> to our charity push, aiding in their efforts to defend Internet freedom. This year, as always, we're providing some extra incentive for those donations by offering donors a chance to win pieces of our big pile of vendor-provided swag. We can't keep it, and we don't want it clogging up our offices, so it's now yours to win.</p>
+<p>This year's swag pile is full of high-value geek goodies. <strong>We have dozens of prizes valued at nearly $4,000 total</strong>, including gaming hardware and collectibles, apparel, and more. In 2025, Ars readers <a href="https://arstechnica.com/gaming/2026/01/ars-readers-gave-over-42000-in-our-2025-charity-drive/">raised over $42,000 for charity</a>, contributing to a total haul of <strong>nearly $600,000 since 2007.</strong> We want to raise even more this year, and we can do it if readers dig deep.</p><p><a href="https://arstechnica.com/gaming/2026/12/win-hardware-collectibles-and-more-in-the-2026-ars-technica-charity-drive/">Read full article</a></p>
+<p><a href="https://arstechnica.com/gaming/2026/12/win-hardware-collectibles-and-more-in-the-2026-ars-technica-charity-drive/#comments">Comments</a></p>
+]]>
+                        </content:encoded>
+                                    
+                                    <slash:comments>25</slash:comments>
+                
+                
+                <media:content url="https://cdn.arstechnica.net/wp-content/uploads/2026/12/charity-1152x648.jpg" type="image/jpeg" medium="image" width="1152" height="648">
+<media:thumbnail url="https://cdn.arstechnica.net/wp-content/uploads/2026/12/charity-500x500.jpg" width="500" height="500" />
+<media:credit>Kyle Orland</media:credit><media:text>Just some of the prizes you can win if you enter our charity drive sweepstakes.</media:text></media:content>
+            </item>
+                    <item>
+                <title>The NSA&#039;s six steps to prepare for post-quantum cryptography</title>
+                <link>https://arstechnica.com/gadgets/2026/12/the-nsas-six-steps-to-prepare-for-post-quantum-cryptography/</link>
+                                    <comments>https://arstechnica.com/gadgets/2026/12/the-nsas-six-steps-to-prepare-for-post-quantum-cryptography/#comments</comments>
+                
+                <dc:creator>
+                    <![CDATA[Nick Indge]]>
+                </dc:creator>
+                <pubDate>Thu, 03 Dec 2026 22:46:16 +0000</pubDate>
+                		<category><![CDATA[Security]]></category>
+		<category><![CDATA[Tech]]></category>
+		<category><![CDATA[cnsa]]></category>
+		<category><![CDATA[Executive Order 14412]]></category>
+		<category><![CDATA[National Security Agency]]></category>
+		<category><![CDATA[post quantum cryptography]]></category>
+                <guid isPermaLink="true">https://arstechnica.com/gadgets/2026/12/the-nsas-six-steps-to-prepare-for-post-quantum-cryptography/</guid>
+
+                                    <description>
+                        <![CDATA[Preparing for quantum-safe encryption means securing today's systems. ]]>
+                    </description>
+                                                                <content:encoded>
+                            <![CDATA[<p>The National Security Agency has urged National Security Systems operators to accelerate their move to post-quantum cryptography immediately. Ars' <a href="https://arstechnica.com/security/2026/12/nsa-advises-immediate-transition-to-quantum-safe-crypto-what-you-should-know/">Dan Goodin covered</a> what's behind the announcement, what remains unclear, and whether there's cause for alarm. For administrators on the front lines who need to act, a helpful document is available.</p>
+<p>The NSA released the advisory memo "<a href="https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF">Immediate Actions to Push Toward Post-Quantum</a>" to provide guidance “to be shared broadly to reach all appropriate stakeholders.” The memo serves as a checklist of best practices to ensure what the NSA calls “quick wins with the broadest reach first” and aligns with planned transitions as outlined in <a href="https://www.whitehouse.gov/presidential-actions/2026/06/securing-the-nation-against-advanced-cryptographic-attacks/">Executive Order 14412</a>. The memo lists six ordered steps to prepare organizations for post-quantum cryptography (PQC), with an emphasis on National Security Systems.</p>
+<h2>Inventory</h2>
+<p>The guidance starts by identifying systems that currently use cryptographic algorithms that need updating. Organizations should then harden or replace any vulnerable systems. The guidance covers TLS (Transport Layer Security), IPsec, SSH, PKI (public key infrastructure), Wi-Fi, credentials, and code signing. By creating an inventory of vulnerable systems and dependencies, the NSA says items flagged as mission-critical can be prioritized over more isolated systems. Admins are advised to prioritize any system using algorithms not approved by <a href="https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0__FAQ_v2.2.PDFA_2.0_FAQ_.PDF">CNSA 2.0</a> or CNSA 1.0 (Commercial National Security Algorithm Suite). The memo advises CNSA 1.0 as a baseline for systems that cannot support post-quantum algorithms. Anything that can’t be upgraded even to CNSA 1.0 goes into a mitigation plan, where the memo suggests a hardware refresh as the eventual fix.</p><p><a href="https://arstechnica.com/gadgets/2026/12/the-nsas-six-steps-to-prepare-for-post-quantum-cryptography/">Read full article</a></p>
+<p><a href="https://arstechnica.com/gadgets/2026/12/the-nsas-six-steps-to-prepare-for-post-quantum-cryptography/#comments">Comments</a></p>
+]]>
+                        </content:encoded>
+                                    
+                                    <slash:comments>69</slash:comments>
+                
+                
+                <media:content url="https://cdn.arstechnica.net/wp-content/uploads/2026/12/NSA_Ops_1_Building-1152x648.jpg" type="image/jpeg" medium="image" width="1152" height="648">
+<media:thumbnail url="https://cdn.arstechnica.net/wp-content/uploads/2026/12/NSA_Ops_1_Building-500x500.jpg" width="500" height="500" />
+<media:credit>National Security Agency</media:credit></media:content>
+            </item>
+                    <item>
+                <title>Man dies after eating cheesesteak, deepening mystery of tick-linked allergy</title>
+                <link>https://arstechnica.com/health/2026/12/killed-by-a-cheesesteak-man-dies-from-mysterious-tick-linked-allergy/</link>
+                                    <comments>https://arstechnica.com/health/2026/12/killed-by-a-cheesesteak-man-dies-from-mysterious-tick-linked-allergy/#comments</comments>
+                
+                <dc:creator>
+                    <![CDATA[Beth Mole]]>
+                </dc:creator>
+                <pubDate>Thu, 03 Dec 2026 22:27:30 +0000</pubDate>
+                		<category><![CDATA[Health]]></category>
+		<category><![CDATA[allergy]]></category>
+		<category><![CDATA[alpha-gal]]></category>
+		<category><![CDATA[anaphylaxis]]></category>
+		<category><![CDATA[case report]]></category>
+                <guid isPermaLink="true">https://arstechnica.com/health/2026/12/killed-by-a-cheesesteak-man-dies-from-mysterious-tick-linked-allergy/</guid>
+
+                                    <description>
+                        <![CDATA[Researchers still don't know why tick bites sometimes spark deadly allergic reactions.]]>
+                    </description>
+                                                                <content:encoded>
+                            <![CDATA[<p>One evening in central Missouri, a man in his mid-30s had a cheesesteak sandwich for dinner. The man was in good health generally, and, with nothing amiss, later that evening, he headed to bed. But in the middle of the night—approximately six hours after his meal—he awoke in such severe pain he needed help from his wife to get to the bathroom. There, he died on the floor.</p>
+<p>Medical experts can't say with absolute certainty what led to the man's tragic, untimely death. But all the evidence points to a mysterious meat allergy linked to bites from the lone star tick.</p>
+<p>The allergy is called <a href="https://arstechnica.com/health/2023/07/tick-bites-can-cause-meat-allergies-up-to-450000-people-in-us-may-be-affected/">alpha-gal syndrome</a> (AGS), which refers to a double-sugar molecule called galactose-α-1,3-galactose. This disaccharide is found in the saliva of certain ticks, including lone star ticks. But it's far from unique to ticks; alpha-gal also decorates the cells of most nonprimate mammals, including those eaten by humans, such as pigs and cows.</p><p><a href="https://arstechnica.com/health/2026/12/killed-by-a-cheesesteak-man-dies-from-mysterious-tick-linked-allergy/">Read full article</a></p>
+<p><a href="https://arstechnica.com/health/2026/12/killed-by-a-cheesesteak-man-dies-from-mysterious-tick-linked-allergy/#comments">Comments</a></p>
+]]>
+                        </content:encoded>
+                                    
+                                    <slash:comments>115</slash:comments>
+                
+                
+                <media:content url="https://cdn.arstechnica.net/wp-content/uploads/2026/12/GettyImages-1230557923-1024x648.jpg" type="image/jpeg" medium="image" width="1024" height="648">
+<media:thumbnail url="https://cdn.arstechnica.net/wp-content/uploads/2026/12/GettyImages-1230557923-500x500.jpg" width="500" height="500" />
+<media:credit>Getty | Deb Lindsey</media:credit><media:text>A Philly Cheesesteak sandwich </media:text></media:content>
+            </item>
+                    <item>
+                <title>Amazon tightens safety rules after AI toys teach kids about knives and sex</title>
+                <link>https://arstechnica.com/ai/2026/12/amazon-tightens-safety-rules-after-ai-toys-teach-kids-about-knives-and-sex/</link>
+                                    <comments>https://arstechnica.com/ai/2026/12/amazon-tightens-safety-rules-after-ai-toys-teach-kids-about-knives-and-sex/#comments</comments>
+                
+                <dc:creator>
+                    <![CDATA[Kyle Orland]]>
+                </dc:creator>
+                <pubDate>Thu, 03 Dec 2026 21:38:30 +0000</pubDate>
+                		<category><![CDATA[AI]]></category>
+		<category><![CDATA[Amazon]]></category>
+		<category><![CDATA[safety]]></category>
+		<category><![CDATA[Toys]]></category>
+                <guid isPermaLink="true">https://arstechnica.com/ai/2026/12/amazon-tightens-safety-rules-after-ai-toys-teach-kids-about-knives-and-sex/</guid>
+
+                                    <description>
+                        <![CDATA[Chatbot-powered toys need "pre-approval," content filtering before being sold.]]>
+                    </description>
+                                                                <content:encoded>
+                            <![CDATA[<p>Amazon has begun requiring that AI-enabled children's toys go through an "enhanced safety listing compliance" pre-approval process before they can be sold on the platform. The move comes after a number of investigations found many of these toys sharing dangerous and/or sexually explicit information with their young target audiences, often despite guardrails meant to prevent just that.</p>
+<p>Amazon's <a href="https://sellercentral.amazon.com/help/hub/reference/external/GKJRA3FRPRKVBJJS?locale=en-US">Seller Central page on children's toys</a> now notes that sellers of AI-enabled products in the category must first provide "evidence that the toy (1) complies with applicable privacy laws and age-appropriate design codes, and (2) includes child safety and privacy features such as content filtering designed for children, parental controls over activity, limits, and content, and parental review and deletion of their child's data."</p>
+<p>The new policy applies to products that are intended for children under 14 years of age and which "use generative artificial intelligence (AI) to create new, non-repeating responses or content based on a child's voice, text, drawings, photos, or gestures," Amazon writes. That includes toys that "require a companion app with AI functionality" but excludes AI-enabled products designed for adults or products with optional AI features that can be turned off.</p><p><a href="https://arstechnica.com/ai/2026/12/amazon-tightens-safety-rules-after-ai-toys-teach-kids-about-knives-and-sex/">Read full article</a></p>
+<p><a href="https://arstechnica.com/ai/2026/12/amazon-tightens-safety-rules-after-ai-toys-teach-kids-about-knives-and-sex/#comments">Comments</a></p>
+]]>
+                        </content:encoded>
+                                    
+                                    <slash:comments>88</slash:comments>
+                
+                
+                <media:content url="https://cdn.arstechnica.net/wp-content/uploads/2026/12/aitoys-1152x648.webp" type="image/webp" medium="image" width="1152" height="648">
+<media:thumbnail url="https://cdn.arstechnica.net/wp-content/uploads/2026/12/aitoys-500x500.webp" width="500" height="500" />
+<media:credit>US PIRG</media:credit><media:text>Some of the innocuous-looking AI-powered toys that PIRG found could give inappropriate responses to children.</media:text></media:content>
+            </item>
+                    <item>
+                <title>Two intact royal tombs discovered in Guatemalan jungle</title>
+                <link>https://arstechnica.com/science/2026/12/two-intact-royal-tombs-discovered-in-guatemalan-jungle/</link>
+                                    <comments>https://arstechnica.com/science/2026/12/two-intact-royal-tombs-discovered-in-guatemalan-jungle/#comments</comments>
+                
+                <dc:creator>
+                    <![CDATA[Jennifer Ouellette]]>
+                </dc:creator>
+                <pubDate>Thu, 03 Dec 2026 20:35:00 +0000</pubDate>
+                		<category><![CDATA[Science]]></category>
+		<category><![CDATA[Archaeology]]></category>
+		<category><![CDATA[National Geographic]]></category>
+                <guid isPermaLink="true">https://arstechnica.com/science/2026/12/two-intact-royal-tombs-discovered-in-guatemalan-jungle/</guid>
+
+                                    <description>
+                        <![CDATA[The find could help resolve a longstanding debate about a crucial period in Maya history.]]>
+                    </description>
+                                                                <content:encoded>
+                            <![CDATA[<figure class="video ars-wp-video ars-wp-video--horizontal">
+  <div class="" style="">
+    <div class="wrapper ars-wp-video-wrapper relative" style="aspect-ratio: 1.5;">
+      <video class="wp-video-shortcode absolute w-full h-full object-contain left-0 top-0" id="video-2184525-1" width="1080" height="720" preload="metadata" controls="controls"><source type="video/mp4" src="https://cdn.arstechnica.net/wp-content/uploads/2026/12/ND001671_LaHonradez_GMA-opt.mp4?_=1"></source>Credit: National Geographic</video>
+    </div>
+
+    <figcaption>
+      <span class="icon caption-arrow icon-drop-indicator"></span>
+      <div class="caption font-impact dusk:text-gray-300 mb-4 mt-2 inline-flex flex-row items-stretch gap-1 text-base leading-tight text-gray-400 dark:text-gray-300">
+    <div class="caption-icon bg-[left_top_5px] w-[10px] shrink-0"></div>
+    <div class="caption-content">
+      Credit: National Geographic
+
+          </div>
+  </div>
+    </figcaption>
+  </div>
+</figure>
+
+<p>Archaeologists have discovered two 1,650-year-old royal tombs in the Guatemalan jungle that could help resolve a long-standing debate about a crucial period in Maya history, according to a <a href="https://www.nationalgeographic.com/history/article/maya-royal-tomb-discovery-cremation-pit">new article</a> in National Geographic. While looters ransacked the area between the 1970s and the 1990s, these tombs remained undisturbed, enabling the team to retrieve several cultural treasures.</p>
+<p>The debate centers on an event around 378 CE known as the "entrada," when an army from a rival civilization called <a href="https://en.wikipedia.org/wiki/Teotihuacan">Teotihuacan</a> attacked La Honradez, an ancient Maya city, and replaced their rulers with new ones who answered to Teotihuacan. Some archaeologists believe that even after this violent attack, relations between the two groups remained largely peaceful and based on trade and diplomacy. For example, evidence suggests the Maya incorporated Teotihuacan iconography into their pottery and painted murals.</p>
+<p>Another faction thinks that this is incorrect and that the Teotihuacan people repeatedly brutalized the Maya in order to force their culture onto them. Archaeologist and National Geographic Explorer Francisco Estrada-Belli supports this counterview, and his team's latest discovery could provide new evidence for that hypothesis.</p><p><a href="https://arstechnica.com/science/2026/12/two-intact-royal-tombs-discovered-in-guatemalan-jungle/">Read full article</a></p>
+<p><a href="https://arstechnica.com/science/2026/12/two-intact-royal-tombs-discovered-in-guatemalan-jungle/#comments">Comments</a></p>
+]]>
+                        </content:encoded>
+                                    
+                                    <slash:comments>31</slash:comments>
+                
+                
+                <media:content url="https://cdn.arstechnica.net/wp-content/uploads/2026/12/tombs1-1152x648-1796248048.jpg" type="image/jpeg" medium="image" width="1152" height="648">
+<media:thumbnail url="https://cdn.arstechnica.net/wp-content/uploads/2026/12/tombs1-500x500.jpg" width="500" height="500" />
+<media:credit>Ruben Salgado Escudero/National Geographic</media:credit><media:text>This looters' tunnel runs through the Pyramid of the Sun God K'inich at the ancient city of La Honradez</media:text></media:content>
+            </item>
+                    <item>
+                <title>The Apollo 11 memorabilia hiding in Rocky for 50 years</title>
+                <link>https://arstechnica.com/space/2026/12/the-apollo-11-memorabilia-hiding-in-rocky-for-50-years/</link>
+                                    <comments>https://arstechnica.com/space/2026/12/the-apollo-11-memorabilia-hiding-in-rocky-for-50-years/#comments</comments>
+                
+                <dc:creator>
+                    <![CDATA[Robert Pearlman]]>
+                </dc:creator>
+                <pubDate>Thu, 03 Dec 2026 20:22:32 +0000</pubDate>
+                		<category><![CDATA[Space]]></category>
+		<category><![CDATA[1970s glassware]]></category>
+		<category><![CDATA[Apollo 11 drinkware]]></category>
+		<category><![CDATA[Apollo 11 glass]]></category>
+		<category><![CDATA[Apollo 11 mission patch]]></category>
+		<category><![CDATA[Apollo 11 promotional glass]]></category>
+		<category><![CDATA[Apollo 11 tumbler]]></category>
+		<category><![CDATA[Apollo Creed]]></category>
+		<category><![CDATA[Apollo missions collectibles]]></category>
+		<category><![CDATA[buzz aldrin]]></category>
+		<category><![CDATA[Libbey Glass]]></category>
+		<category><![CDATA[Libbey Inc.]]></category>
+		<category><![CDATA[Man on the Moon July 20 1969]]></category>
+		<category><![CDATA[Marathon Oil]]></category>
+		<category><![CDATA[michael collins]]></category>
+		<category><![CDATA[moon landing in Rocky]]></category>
+		<category><![CDATA[NASA wake-up calls]]></category>
+		<category><![CDATA[neil armstrong]]></category>
+		<category><![CDATA[Owens-Illinois]]></category>
+		<category><![CDATA[period-accurate props]]></category>
+		<category><![CDATA[prop]]></category>
+		<category><![CDATA[Rocky 50th anniversary]]></category>
+		<category><![CDATA[Rocky Balboa secretary desk]]></category>
+		<category><![CDATA[Rocky movie]]></category>
+		<category><![CDATA[Rocky prequel]]></category>
+		<category><![CDATA[set dressing]]></category>
+		<category><![CDATA[Shirley O'Hara]]></category>
+		<category><![CDATA[Space Hipsters]]></category>
+		<category><![CDATA[space memorabilia]]></category>
+		<category><![CDATA[space shuttle theme song]]></category>
+		<category><![CDATA[Steve Kristal]]></category>
+		<category><![CDATA[STS-41C]]></category>
+		<category><![CDATA[Sylvester Stallone]]></category>
+		<category><![CDATA[Tranquility Base]]></category>
+                <guid isPermaLink="true">https://arstechnica.com/space/2026/12/the-apollo-11-memorabilia-hiding-in-rocky-for-50-years/</guid>
+
+                                    <description>
+                        <![CDATA[Happy Rocky Day!]]>
+                    </description>
+                                                                <content:encoded>
+                            <![CDATA[<p>What is red, white, and blue, a nod to the first Moon landing, and appears in the original <em>Rocky</em> movie released 50 years ago?</p>
+<p>If you answered "Apollo Creed in his boxing trunks," that is a good guess! It is also incorrect, but it would likely be the most popular answer if this were a poll. Rather, <a href="https://www.collectspace.com/news/news-120326a-rocky-movie-apollo-11-memorabilia-libbey-glass.html" target="_blank" rel="noopener">the answer is much more subtle</a>, so much so that you probably need to have lived through that era or be an avid space enthusiast—if not also a space memorabilia collector—to know what it is, let alone spot it on screen.</p>
+<p>Someone like Steve Kristal.</p><p><a href="https://arstechnica.com/space/2026/12/the-apollo-11-memorabilia-hiding-in-rocky-for-50-years/">Read full article</a></p>
+<p><a href="https://arstechnica.com/space/2026/12/the-apollo-11-memorabilia-hiding-in-rocky-for-50-years/#comments">Comments</a></p>
+]]>
+                        </content:encoded>
+                                    
+                                    <slash:comments>29</slash:comments>
+                
+                
+                <media:content url="https://cdn.arstechnica.net/wp-content/uploads/2026/12/news-120326a-lg-1152x648.jpg" type="image/jpeg" medium="image" width="1152" height="648">
+<media:thumbnail url="https://cdn.arstechnica.net/wp-content/uploads/2026/12/news-120326a-lg-500x500.jpg" width="500" height="500" />
+<media:credit>Amazon MGM Studios</media:credit><media:text>A still from the 1976 movie &lt;em&gt;Rocky&lt;/em&gt; showing boxer Rocky Balboa (Sylvester Stallone), a secretary (Shirley O'Hara) and a long-overlooked bit of Apollo 11 memorabilia. </media:text></media:content>
+            </item>
+                    <item>
+                <title>Google gives Googlebook OS some much-needed attention in big December update</title>
+                <link>https://arstechnica.com/gadgets/2026/12/first-major-googlebook-update-improves-virtual-desktops-file-management-and-more/</link>
+                                    <comments>https://arstechnica.com/gadgets/2026/12/first-major-googlebook-update-improves-virtual-desktops-file-management-and-more/#comments</comments>
+                
+                <dc:creator>
+                    <![CDATA[Ryan Whitwam]]>
+                </dc:creator>
+                <pubDate>Thu, 03 Dec 2026 20:01:42 +0000</pubDate>
+                		<category><![CDATA[Google]]></category>
+		<category><![CDATA[Tech]]></category>
+		<category><![CDATA[android]]></category>
+		<category><![CDATA[google]]></category>
+		<category><![CDATA[googlebooks]]></category>
+		<category><![CDATA[laptops]]></category>
+                <guid isPermaLink="true">https://arstechnica.com/gadgets/2026/12/first-major-googlebook-update-improves-virtual-desktops-file-management-and-more/</guid>
+
+                                    <description>
+                        <![CDATA[Google is addressing several notable pain points in its new laptop OS. ]]>
+                    </description>
+                                                                <content:encoded>
+                            <![CDATA[<p>Googlebooks <a href="https://arstechnica.com/reviews/2026/10/googlebook-review-android-on-a-laptop-is-still-android/">launched in October</a>, turning Android into a proper desktop operating system. However, it was still missing a lot compared to more established operating systems. Google hasn't made up all the ground, but the new <a href="https://blog.google/products-and-platforms/devices/googlebook/december-2026-update/">December Googlebook update</a> includes some noteworthy improvements. Keyboard remaping, file management, media and gaming, and virtual desktops are all getting some attention in the first major Googlebook update.</p>
+<p>While Googlebooks are Android under the hood, Google recognized that a desktop environment calls for real file management. The Files app did the job at launch, but it was missing some basic features. In this update, Google is getting with the program to add two highly requested features: pinned folders and network shares.</p>
+<img width="1624" height="1082" src="https://cdn.arstechnica.net/wp-content/uploads/2026/12/bokc5nc7kd5i1.webp" class="fullwidth full" alt="" decoding="async" loading="lazy" srcset="https://cdn.arstechnica.net/wp-content/uploads/2026/12/bokc5nc7kd5i1.webp 1624w, https://cdn.arstechnica.net/wp-content/uploads/2026/12/bokc5nc7kd5i1-640x426.webp 640w, https://cdn.arstechnica.net/wp-content/uploads/2026/12/bokc5nc7kd5i1-1024x682.webp 1024w, https://cdn.arstechnica.net/wp-content/uploads/2026/12/bokc5nc7kd5i1-768x512.webp 768w, https://cdn.arstechnica.net/wp-content/uploads/2026/12/bokc5nc7kd5i1-1536x1023.webp 1536w, https://cdn.arstechnica.net/wp-content/uploads/2026/12/bokc5nc7kd5i1-980x653.webp 980w, https://cdn.arstechnica.net/wp-content/uploads/2026/12/bokc5nc7kd5i1-1440x959.webp 1440w" sizes="auto, (max-width: 1624px) 100vw, 1624px">
+      SMB storage settings in Googlebook OS.
+        Credit:
+          Google
+      
+<p>Now, you can pin any folder to the sidebar, allowing you to access it alongside the pre-populated links to downloads, screenshots, and so on. This works with both local and cloud storage platforms like Google Drive. To add network shares, you will have to do a little legwork. The option is under Storage in the main system settings, but you have to manually enter the SMB URL—there's no network scanning. Hey, it's better than nothing.</p><p><a href="https://arstechnica.com/gadgets/2026/12/first-major-googlebook-update-improves-virtual-desktops-file-management-and-more/">Read full article</a></p>
+<p><a href="https://arstechnica.com/gadgets/2026/12/first-major-googlebook-update-improves-virtual-desktops-file-management-and-more/#comments">Comments</a></p>
+]]>
+                        </content:encoded>
+                                    
+                                    <slash:comments>41</slash:comments>
+                
+                
+                <media:content url="https://cdn.arstechnica.net/wp-content/uploads/2026/10/Googlebooks-8-1152x648.jpg" type="image/jpeg" medium="image" width="1152" height="648">
+<media:thumbnail url="https://cdn.arstechnica.net/wp-content/uploads/2026/10/Googlebooks-8-500x500.jpg" width="500" height="500" />
+<media:credit>Ryan Whitwam</media:credit><media:text>The Glowbar gets a little more fun with the December update.</media:text></media:content>
+            </item>
+                    <item>
+                <title>Ukraine’s robot missions and Russian war casualties both reach record highs</title>
+                <link>https://arstechnica.com/gadgets/2026/12/ukraines-robot-missions-and-russian-war-casualties-both-reach-record-highs/</link>
+                                    <comments>https://arstechnica.com/gadgets/2026/12/ukraines-robot-missions-and-russian-war-casualties-both-reach-record-highs/#comments</comments>
+                
+                <dc:creator>
+                    <![CDATA[Jeremy Hsu]]>
+                </dc:creator>
+                <pubDate>Thu, 03 Dec 2026 19:50:34 +0000</pubDate>
+                		<category><![CDATA[Tech]]></category>
+		<category><![CDATA[military robots]]></category>
+		<category><![CDATA[robots]]></category>
+		<category><![CDATA[Russia invasion of Ukraine]]></category>
+		<category><![CDATA[Russia war on Ukraine]]></category>
+		<category><![CDATA[Russian invasion of Ukraine]]></category>
+		<category><![CDATA[Russian war on Ukraine]]></category>
+		<category><![CDATA[Ukraine]]></category>
+		<category><![CDATA[Ukraine war]]></category>
+                <guid isPermaLink="true">https://arstechnica.com/gadgets/2026/12/ukraines-robot-missions-and-russian-war-casualties-both-reach-record-highs/</guid>
+
+                                    <description>
+                        <![CDATA[Ukraine quadruples-down on robots as Russia commits more human soldiers.]]>
+                    </description>
+                                                                <content:encoded>
+                            <![CDATA[<p>Ukraine’s efforts to deploy more battlefield robots instead of human soldiers succeeded in quadrupling monthly robotic missions in 2026—even as Russia’s ongoing invasion of Ukraine has bogged down amid record monthly casualties for Russian military forces.</p>
+<p>Robotic resupply and casualty evacuation missions carried out by Ukraine’s unmanned ground vehicles (UGVs) surged from just over 7,500 missions in January to more than 31,000 in October, according to <a href="https://mod.gov.ua/en/news/ukraine-ugv-missions-october-2026">Ukraine’s Ministry of Defense</a>. Such ground robots can typically carry several hundred kilograms of payload, including supplies or wounded soldiers, but have also been weaponized to fire machine guns or to carry explosives as kamikaze units.</p>
+<p>Most of Ukraine’s robots are tasked with carrying out resupply runs and casualty evacuation missions near the frontlines, especially in areas where the presence of hostile drones makes it extremely dangerous for soldiers. Russia has also been deploying ground robots, but Ukraine has a special incentive to <a href="https://arstechnica.com/ai/2026/04/ukraines-military-robot-surge-aims-to-offset-drone-risks-to-humans/">use robots whenever possible</a> to reduce its own casualties and offset Russia’s military manpower advantage.</p><p><a href="https://arstechnica.com/gadgets/2026/12/ukraines-robot-missions-and-russian-war-casualties-both-reach-record-highs/">Read full article</a></p>
+<p><a href="https://arstechnica.com/gadgets/2026/12/ukraines-robot-missions-and-russian-war-casualties-both-reach-record-highs/#comments">Comments</a></p>
+]]>
+                        </content:encoded>
+                                    
+                                    <slash:comments>77</slash:comments>
+                
+                
+                <media:content url="https://cdn.arstechnica.net/wp-content/uploads/2026/12/Ukraine-robot-with-baby-1152x648.jpg" type="image/jpeg" medium="image" width="1152" height="648">
+<media:thumbnail url="https://cdn.arstechnica.net/wp-content/uploads/2026/12/Ukraine-robot-with-baby-500x500.jpg" width="500" height="500" />
+<media:credit>Danylo Antoniuk/ Ukrinform/Future Publishing via Getty Images</media:credit><media:text>A stroller with a baby sits on a tracked unmanned ground vehicle (UGV) during Wild GRS, a military sports competition for crews operating ground robotic systems held in Truskavets, Lviv region, Ukraine, on November 11, 2026.</media:text></media:content>
+            </item>
+                    <item>
+                <title>NSA advises immediate transition to quantum-safe crypto. What you should know.</title>
+                <link>https://arstechnica.com/security/2026/12/nsa-advises-immediate-transition-to-quantum-safe-crypto-what-you-should-know/</link>
+                                    <comments>https://arstechnica.com/security/2026/12/nsa-advises-immediate-transition-to-quantum-safe-crypto-what-you-should-know/#comments</comments>
+                
+                <dc:creator>
+                    <![CDATA[Dan Goodin]]>
+                </dc:creator>
+                <pubDate>Thu, 03 Dec 2026 19:28:02 +0000</pubDate>
+                		<category><![CDATA[Biz & IT]]></category>
+		<category><![CDATA[Policy]]></category>
+		<category><![CDATA[Security]]></category>
+		<category><![CDATA[cryptography]]></category>
+		<category><![CDATA[encryption]]></category>
+		<category><![CDATA[National Security Agency]]></category>
+		<category><![CDATA[quantum computing]]></category>
+                <guid isPermaLink="true">https://arstechnica.com/security/2026/12/nsa-advises-immediate-transition-to-quantum-safe-crypto-what-you-should-know/</guid>
+
+                                    <description>
+                        <![CDATA[Something is definitely afoot, but the NSA's vagueness makes it hard to know what.]]>
+                    </description>
+                                                                <content:encoded>
+                            <![CDATA[<p>The US National Security Agency on Wednesday issued a statement advising the immediate transition to post-quantum cryptography. The world has known for decades that once quantum computers reach a certain maturity threshold, they will be able to break RSA and Elliptic Curve cryptosystems, which form the linchpin for most of today's security controls.</p>
+<p>The arrival of Q-day, as this future event has come to be known, has been under debate for nearly as long, with some people saying it's still decades out and others warning that it's much more imminent. The NSA statement is the latest signal that Q-day may arrive within the lifetimes of many more of us than expected, but the lack of detail from the agency and the tendency for many to respond to such developments with exaggerated panic makes it hard to know exactly what to think. Here's a list of questions and answers:</p>
+<h2>Same recommendations, heightened urgency</h2>
+<p>Q: What did the NSA say, and how is it different from previous statements from the agency?</p><p><a href="https://arstechnica.com/security/2026/12/nsa-advises-immediate-transition-to-quantum-safe-crypto-what-you-should-know/">Read full article</a></p>
+<p><a href="https://arstechnica.com/security/2026/12/nsa-advises-immediate-transition-to-quantum-safe-crypto-what-you-should-know/#comments">Comments</a></p>
+]]>
+                        </content:encoded>
+                                    
+                                    <slash:comments>94</slash:comments>
+                
+                
+                <media:content url="https://cdn.arstechnica.net/wp-content/uploads/2025/07/GettyImages-1952157610-1152x648-1753386930.jpg" type="image/jpeg" medium="image" width="1152" height="648">
+<media:thumbnail url="https://cdn.arstechnica.net/wp-content/uploads/2025/07/GettyImages-1952157610-500x500-1753386908.jpg" width="500" height="500" />
+<media:credit>JuSun/Getty Images</media:credit></media:content>
+            </item>
+                    <item>
+                <title>Republican senator disrupts Ted Cruz attempt to stack FCC with Republicans</title>
+                <link>https://arstechnica.com/tech-policy/2026/12/republican-senator-disrupts-ted-cruz-attempt-to-stack-fcc-with-republicans/</link>
+                                    <comments>https://arstechnica.com/tech-policy/2026/12/republican-senator-disrupts-ted-cruz-attempt-to-stack-fcc-with-republicans/#comments</comments>
+                
+                <dc:creator>
+                    <![CDATA[Jon Brodkin]]>
+                </dc:creator>
+                <pubDate>Thu, 03 Dec 2026 19:17:46 +0000</pubDate>
+                		<category><![CDATA[Policy]]></category>
+		<category><![CDATA[danielle thumann]]></category>
+		<category><![CDATA[FCC]]></category>
+		<category><![CDATA[ted cruz]]></category>
+		<category><![CDATA[Thom Tillis]]></category>
+                <guid isPermaLink="true">https://arstechnica.com/tech-policy/2026/12/republican-senator-disrupts-ted-cruz-attempt-to-stack-fcc-with-republicans/</guid>
+
+                                    <description>
+                        <![CDATA[Sen. Tillis thwarts plan to confirm FCC candidate in package of 100 nominations.]]>
+                    </description>
+                                                                <content:encoded>
+                            <![CDATA[<p>A Republican senator intervened yesterday to stop the fast-track confirmation of a Trump nominee to the Federal Communications Commission, delaying and potentially thwarting a plan to widen the FCC's Republican majority before Democrats take control of the Senate in January.</p>
+<p>Sen. Thom Tillis (R-N.C.) placed a hold on the confirmation of FCC nominee Danielle Thumann, preventing her from being included in a package of over 100 Trump nominees that Senate Majority Leader John Thune (S.D.) is preparing for fast-track confirmation through the <a href="https://www.congress.gov/crs-product/R48729"><em>en bloc</em> nominations</a> process. This means Thumann would need to be confirmed in a separate vote instead of being bundled into a single vote covering her and the other 100 or so nominees.</p>
+<p>The Senate Commerce Committee <a href="https://arstechnica.com/tech-policy/2026/11/ted-cruz-led-committee-approves-trump-fcc-nominee-15-0-as-democrats-boycott-vote/">approved Thumann's nomination</a> on November 18 in a 15-0 vote led by Chairman Ted Cruz (R-Texas). Democrats boycotted the committee vote, saying that Thumann shouldn't be confirmed in the lame-duck session and that she should be paired with a Democratic nominee to fill an empty Democratic seat on the commission.</p><p><a href="https://arstechnica.com/tech-policy/2026/12/republican-senator-disrupts-ted-cruz-attempt-to-stack-fcc-with-republicans/">Read full article</a></p>
+<p><a href="https://arstechnica.com/tech-policy/2026/12/republican-senator-disrupts-ted-cruz-attempt-to-stack-fcc-with-republicans/#comments">Comments</a></p>
+]]>
+                        </content:encoded>
+                                    
+                                    <slash:comments>66</slash:comments>
+                
+                
+                <media:content url="https://cdn.arstechnica.net/wp-content/uploads/2026/12/thom-tillis-1152x648-1796323710.jpg" type="image/jpeg" medium="image" width="1152" height="648">
+<media:thumbnail url="https://cdn.arstechnica.net/wp-content/uploads/2026/12/thom-tillis-500x500.jpg" width="500" height="500" />
+<media:credit>Getty Images</media:credit><media:text>Sen. Thom Tillis (R-N.C.) at a Senate Banking Committee hearing on December 3, 2026 in Washington, DC. </media:text></media:content>
+            </item>
+                    <item>
+                <title>Microsoft sued by families sick of data center’s 24/7 noise, high-pitched squealing</title>
+                <link>https://arstechnica.com/tech-policy/2026/12/microsoft-sued-by-families-sick-of-data-centers-24-7-noise-high-pitched-squealing/</link>
+                                    <comments>https://arstechnica.com/tech-policy/2026/12/microsoft-sued-by-families-sick-of-data-centers-24-7-noise-high-pitched-squealing/#comments</comments>
+                
+                <dc:creator>
+                    <![CDATA[Ashley Belanger]]>
+                </dc:creator>
+                <pubDate>Thu, 03 Dec 2026 18:39:06 +0000</pubDate>
+                		<category><![CDATA[AI]]></category>
+		<category><![CDATA[Policy]]></category>
+		<category><![CDATA[data center]]></category>
+		<category><![CDATA[data center protests]]></category>
+		<category><![CDATA[dataone]]></category>
+		<category><![CDATA[microsoft]]></category>
+		<category><![CDATA[nebius]]></category>
+                <guid isPermaLink="true">https://arstechnica.com/tech-policy/2026/12/microsoft-sued-by-families-sick-of-data-centers-24-7-noise-high-pitched-squealing/</guid>
+
+                                    <description>
+                        <![CDATA[Microsoft-linked New Jersey data center is destroying kids’ lives, lawsuit says.]]>
+                    </description>
+                                                                <content:encoded>
+                            <![CDATA[<p>Jason Hernandez’s 5-year-old daughter is losing sleep in the only home she’s ever known. Ever since Microsoft partnered with businesses to build a <a href="https://arstechnica.com/tech-policy/2026/09/new-jersey-fines-data-center-1-1m-after-satellite-pics-expose-62-gas-generators/">controversial DataOne data center</a> less than a mile from their New Jersey home, the 24-hour noise not only shakes their walls but also her bed.</p>
+<p>Hernandez has complained to the county health department, citing noise ordinances meant to protect residents from such persistent disturbances. But they told him there was nothing they could do about the noise, which comes from the data center’s 62 gas generators, as well as exhaust systems and cooling fans.</p>
+<p>Defeated, he has tried to sound-proof her bedroom, but he finds that nothing keeps out the loud din, which sounds like “a distinctive combination of high-pitched squealing, continuous engine roaring, low-frequency rumbling, and tonal humming or whining.” So, he has banded together with neighbors to <a href="https://cdn.arstechnica.net/wp-content/uploads/2026/12/Hernandez-v-DataOne-Complaint-12-2-26.pdf">sue</a> Microsoft and its partners, hoping that a court will intervene and force the companies to either solve their noise pollution problem or cease operations.</p><p><a href="https://arstechnica.com/tech-policy/2026/12/microsoft-sued-by-families-sick-of-data-centers-24-7-noise-high-pitched-squealing/">Read full article</a></p>
+<p><a href="https://arstechnica.com/tech-policy/2026/12/microsoft-sued-by-families-sick-of-data-centers-24-7-noise-high-pitched-squealing/#comments">Comments</a></p>
+]]>
+                        </content:encoded>
+                                    
+                                    <slash:comments>122</slash:comments>
+                
+                
+                <media:content url="https://cdn.arstechnica.net/wp-content/uploads/2026/09/DataOne-drone-image-via-Sustain-SJ-1152x648.jpg" type="image/jpeg" medium="image" width="1152" height="648">
+<media:thumbnail url="https://cdn.arstechnica.net/wp-content/uploads/2026/09/DataOne-drone-image-via-Sustain-SJ-500x500-1796320629.jpg" width="500" height="500" />
+<media:credit>Sustain SJ</media:credit><media:text>Drone image showing DataOne's Vineland data center.</media:text></media:content>
+            </item>
+                    <item>
+                <title>Ford issues massive recall after exhaust leaks kill two</title>
+                <link>https://arstechnica.com/cars/2026/12/ford-recalls-704000-light-trucks-after-two-deaths-from-carbon-monoxide/</link>
+                                    <comments>https://arstechnica.com/cars/2026/12/ford-recalls-704000-light-trucks-after-two-deaths-from-carbon-monoxide/#comments</comments>
+                
+                <dc:creator>
+                    <![CDATA[Jonathan M. Gitlin]]>
+                </dc:creator>
+                <pubDate>Thu, 03 Dec 2026 15:00:02 +0000</pubDate>
+                		<category><![CDATA[Cars]]></category>
+		<category><![CDATA[ford recall]]></category>
+                <guid isPermaLink="true">https://arstechnica.com/cars/2026/12/ford-recalls-704000-light-trucks-after-two-deaths-from-carbon-monoxide/</guid>
+
+                                    <description>
+                        <![CDATA[Cracks in the catalyst’s intake cone can allow carbon monoxide into the cabin.]]>
+                    </description>
+                                                                <content:encoded>
+                            <![CDATA[<p>Ford has issued its 90th recall of the year. The automaker is recalling 270,179 Ford Escapes (model years 2020–2022) and 433,973 Ford Bronco Sports (model years 2021–2024)—all vehicles with Ford’s 1.5 L engine—after two people died from carbon monoxide poisoning.</p>
+<p>Over time, heat and mechanical stress can cause the catalytic converter’s intake cone to fatigue and crack along a weld. If this happens, <a href="https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V782-9154.pdf">exhaust gases can enter the cabin</a>.</p>
+<p>Ford first started investigating this in 2023 and in the process found 169 possibly related warranty claims as well as some survey data to confirm a problem. But those reports described a noticeable exhaust gas smell, along with noise, and after testing cabin carbon monoxide levels, Ford concluded at the time that “the condition did not pose an unreasonable risk to safety and the investigation was closed on February 28, 2023.”</p><p><a href="https://arstechnica.com/cars/2026/12/ford-recalls-704000-light-trucks-after-two-deaths-from-carbon-monoxide/">Read full article</a></p>
+<p><a href="https://arstechnica.com/cars/2026/12/ford-recalls-704000-light-trucks-after-two-deaths-from-carbon-monoxide/#comments">Comments</a></p>
+]]>
+                        </content:encoded>
+                                    
+                                    <slash:comments>166</slash:comments>
+                
+                
+                <media:content url="https://cdn.arstechnica.net/wp-content/uploads/2026/12/GettyImages-2203101891-1024x648.jpg" type="image/jpeg" medium="image" width="1024" height="648">
+<media:thumbnail url="https://cdn.arstechnica.net/wp-content/uploads/2026/12/GettyImages-2203101891-500x500.jpg" width="500" height="500" />
+<media:credit>Eric Thayer/Bloomberg via Getty Images</media:credit><media:text>Ford Bronco Sport vehicles at a Ford dealership in Los Angeles, California, US, on Thursday, March 6, 2025. </media:text></media:content>
+            </item>
+                    <item>
+                <title>Flock&#039;s cameras are everywhere. Its customers are starting to disappear.</title>
+                <link>https://arstechnica.com/tech-policy/2026/12/flock-cuts-28-of-its-workforce-as-surveillance-backlash-grows/</link>
+                                    <comments>https://arstechnica.com/tech-policy/2026/12/flock-cuts-28-of-its-workforce-as-surveillance-backlash-grows/#comments</comments>
+                
+                <dc:creator>
+                    <![CDATA[Peter Wells, Financial Times]]>
+                </dc:creator>
+                <pubDate>Thu, 03 Dec 2026 14:50:20 +0000</pubDate>
+                		<category><![CDATA[Policy]]></category>
+		<category><![CDATA[Deflock]]></category>
+		<category><![CDATA[Flock cameras]]></category>
+		<category><![CDATA[Flock!]]></category>
+		<category><![CDATA[surveillance]]></category>
+		<category><![CDATA[syndication]]></category>
+                <guid isPermaLink="true">https://arstechnica.com/tech-policy/2026/12/flock-cuts-28-of-its-workforce-as-surveillance-backlash-grows/</guid>
+
+                                    <description>
+                        <![CDATA[Flock is realizing that mass surveillance has a PR problem.]]>
+                    </description>
+                                                                <content:encoded>
+                            <![CDATA[<p>AI-powered surveillance group Flock Safety will cut 28 percent of its workforce as the startup grapples with slowing growth and a public backlash against its technology.</p>
+<p>The 9-year-old company collates data from tens of thousands of cameras and license plate readers for US law enforcement agencies but has been scrutinized over privacy breaches. Some Republican lawmakers moved to ban or restrict the use of Flock’s technology in their states this year.</p>
+<p>“[I]t’s no secret that the past year has been the most challenging we’ve faced," founders Garrett Langley and Paige Todd wrote in a blog post explaining the more than 350 job cuts. “Some of these challenges are industry-wide, and some are specific to Flock.”</p><p><a href="https://arstechnica.com/tech-policy/2026/12/flock-cuts-28-of-its-workforce-as-surveillance-backlash-grows/">Read full article</a></p>
+<p><a href="https://arstechnica.com/tech-policy/2026/12/flock-cuts-28-of-its-workforce-as-surveillance-backlash-grows/#comments">Comments</a></p>
+]]>
+                        </content:encoded>
+                                    
+                                    <slash:comments>90</slash:comments>
+                
+                
+                <media:content url="https://cdn.arstechnica.net/wp-content/uploads/2026/12/flockprotest-1024x648.jpg" type="image/jpeg" medium="image" width="1024" height="648">
+<media:thumbnail url="https://cdn.arstechnica.net/wp-content/uploads/2026/12/flockprotest-500x500.jpg" width="500" height="500" />
+<media:credit>https://www.gettyimages.com/detail/news-photo/lincoln-park-michigan-3-october-2026-flock-surveillance-news-photo/2299246577</media:credit><media:text>Lincoln Park, Michigan, 3 October 2026, Flock surveillance cameras are covered with black plastic bags in this Detroit suburb. Citing privacy concerns, the city council decided to cover the cameras while they consider the issue. </media:text></media:content>
+            </item>
+                    <item>
+                <title>Cheaper, better, more efficient? Ford’s next hands-free assist.</title>
+                <link>https://arstechnica.com/cars/2026/12/cheaper-better-more-efficient-fords-next-hands-free-assist/</link>
+                                    <comments>https://arstechnica.com/cars/2026/12/cheaper-better-more-efficient-fords-next-hands-free-assist/#comments</comments>
+                
+                <dc:creator>
+                    <![CDATA[Jonathan M. Gitlin]]>
+                </dc:creator>
+                <pubDate>Thu, 03 Dec 2026 14:00:19 +0000</pubDate>
+                		<category><![CDATA[Cars]]></category>
+		<category><![CDATA[Ford]]></category>
+		<category><![CDATA[hands-free driving]]></category>
+                <guid isPermaLink="true">https://arstechnica.com/cars/2026/12/cheaper-better-more-efficient-fords-next-hands-free-assist/</guid>
+
+                                    <description>
+                        <![CDATA[It will show up first in the sub-$30,000 Fathom, then other gas and electric models.]]>
+                    </description>
+                                                                <content:encoded>
+                            <![CDATA[<p>The 2027 Consumer Electronics Show is just a month away, an event that, over the past decade, has turned into a de facto auto show, heavily focused on autonomy and infotainment. And like a more traditional auto show of old, showing something off at CES means sharing the spotlight with all the other news. Which might be why Ford decided to get ahead of the curve and tell us all about its next hands-free driver assist now, rather than waiting for January. It debuts in the Fathom, the electric pickup that Ford has designed from first principles to be <a href="https://arstechnica.com/cars/2025/08/ford-bets-big-on-universal-ev-production-system-and-30k-truck/">cheaper to make</a> and <a href="https://arstechnica.com/cars/2026/08/ford-picks-fathom-for-its-affordable-truck-name-starts-at-28350/">buy</a>, and <a href="https://arstechnica.com/cars/2026/02/ford-is-focusing-on-efficiency-to-make-its-2027-30000-ev-pickup-affordable/">more efficient to operate</a>.</p>
+<p>It seems that ethos applies to the driver assist, too. It was developed by Ford and Latitude AI, a startup the Blue Oval created three years ago after <a href="https://arstechnica.com/cars/2022/10/argo-ai-will-cease-operations-as-ford-and-volkswagen-pull-investments/">shuttering Argo AI</a> in 2022. Argo had been <a href="https://arstechnica.com/cars/2017/02/fords-billion-dollar-self-driving-car-ai-deal/">working on level 4 robotaxis</a>, but after it closed, several hundred employees went to Ford. There, they have applied their know-how to a new system that keeps the human driver in the loop. It was “mission-critical for Ford to develop great and differentiated L2+ and L3 applications,” CEO Jim Farley said at the time.</p>
+<p>Ford’s <a href="https://arstechnica.com/cars/2021/04/ford-will-roll-out-bluecruise-hands-free-driving-software-in-q3-2021/">Blue Cruise</a> system had been on the road for a little over a year by then, arriving first in the electric F-150 Lightning and the Mustang Mach-E before later rolling out to some internal combustion-powered Ford and Lincoln models. Like similar so-called level 2+ systems, it works on geofenced restricted-access highways and handles the accelerating, braking, steering, and now lane changes, with a gaze-tracking driver monitoring system to ensure that the person behind the wheel is paying attention to the road ahead.</p><p><a href="https://arstechnica.com/cars/2026/12/cheaper-better-more-efficient-fords-next-hands-free-assist/">Read full article</a></p>
+<p><a href="https://arstechnica.com/cars/2026/12/cheaper-better-more-efficient-fords-next-hands-free-assist/#comments">Comments</a></p>
+]]>
+                        </content:encoded>
+                                    
+                                    <slash:comments>55</slash:comments>
+                
+                
+                <media:content url="https://cdn.arstechnica.net/wp-content/uploads/2026/12/Ford-ADAS-1152x648.jpg" type="image/jpeg" medium="image" width="1152" height="648">
+<media:thumbnail url="https://cdn.arstechnica.net/wp-content/uploads/2026/12/Ford-ADAS-500x500.jpg" width="500" height="500" />
+<media:credit>Ford</media:credit></media:content>
+            </item>
+                    <item>
+                <title>AMD gives Ryzen 8000 lineup a second run with 7 new variants</title>
+                <link>https://arstechnica.com/gadgets/2026/12/amd-gives-ryzen-8000-lineup-a-second-run-with-seven-new-variants/</link>
+                                    <comments>https://arstechnica.com/gadgets/2026/12/amd-gives-ryzen-8000-lineup-a-second-run-with-seven-new-variants/#comments</comments>
+                
+                <dc:creator>
+                    <![CDATA[Nick Indge]]>
+                </dc:creator>
+                <pubDate>Thu, 03 Dec 2026 12:15:38 +0000</pubDate>
+                		<category><![CDATA[Tech]]></category>
+		<category><![CDATA[AMD]]></category>
+		<category><![CDATA[binning]]></category>
+		<category><![CDATA[ryzen 8000]]></category>
+                <guid isPermaLink="true">https://arstechnica.com/gadgets/2026/12/amd-gives-ryzen-8000-lineup-a-second-run-with-seven-new-variants/</guid>
+
+                                    <description>
+                        <![CDATA[New chip models match old variants, with 100 MHz trimmed off the clock speed.]]>
+                    </description>
+                                                                <content:encoded>
+                            <![CDATA[<p>Without any announcement, AMD added seven new processors to its Ryzen 8000 desktop series. As reported by <a href="https://wccftech.com/amd-expands-am5-lineup-by-introducing-new-ryzen-8000-and-ryzen-pro-8000-processors/">Wccftech</a>, the new chips will be part of the existing Zen 4 lineup. The processors were discovered via fresh product pages on the <a href="https://www.amd.com/en/products/processors/desktops/ryzen.html">AMD website</a>. Each of the seven new 8000-series chips has been given a "95" model code and is tuned to a clock speed 100 MHz lower than that of its <a href="https://www.amd.com/en/partner/articles/ryzen-8000G-series-processors.html">counterparts</a>. The move extends the lifespan of the 8000 series, which debuted back in January 2024.</p>
+<p>The flagship offering in the new lineup, the Ryzen 7 8695G, illustrates this pattern perfectly. When the specs are compared to those of the existing <a href="https://www.amd.com/en/products/processors/desktops/ryzen/8000-series/amd-ryzen-7-8700g.html">Ryzen 7 8700G</a>, they are nearly identical, save for 100 MHz reductions in base and boost clocks on the new entry. Model suffixes carry across to the newer models as well. The G parts have integrated graphics, GE variants have a lower-rated <a href="https://en.wikipedia.org/wiki/Thermal_design_power">TDP</a>, and F models lack the integrated graphics of the other chips. AMD product pages for the chips list boxed and tray part numbers, but AMD has yet to release any information regarding retail or OEM availability. The company is also listing PRO-branded versions, including the <a href="https://www.amd.com/de/products/processors/desktops/ryzen-pro/8000-series/amd-ryzen-7-pro-8695g.html">Ryzen 7 PRO 8695G</a>.</p>
+<div class="table-wrapper"><table>
+<caption>AMD’s new Ryzen 8000 desktop processors</caption>
+<thead>
+<tr>
+<th scope="col">Processor</th>
+<th scope="col">Cores / threads</th>
+<th scope="col">Base / boost (GHz)</th>
+<th scope="col">L3 (MB)</th>
+<th scope="col">iGPU (cores)</th>
+<th scope="col">NPU (TOPS)</th>
+<th scope="col">TDP (W)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row"><a href="https://www.amd.com/en/products/processors/desktops/ryzen/8000-series/amd-ryzen-7-8695g.html">Ryzen 7 8695G</a></th>
+<td>8 / 16</td>
+<td>4.1 / 5.0</td>
+<td>16</td>
+<td>780M (12)</td>
+<td>16</td>
+<td>65</td>
+</tr>
+<tr>
+<th scope="row"><a href="https://www.amd.com/en/products/processors/desktops/ryzen/8000-series/amd-ryzen-7-8695f.html">Ryzen 7 8695F</a></th>
+<td>8 / 16</td>
+<td>4.0 / 4.9</td>
+<td>16</td>
+<td>None</td>
+<td>16</td>
+<td>65</td>
+</tr>
+<tr>
+<th scope="row"><a href="https://www.amd.com/en/products/processors/desktops/ryzen/8000-series/amd-ryzen-5-8595g.html">Ryzen 5 8595G</a></th>
+<td>6 / 12</td>
+<td>4.2 / 4.9</td>
+<td>16</td>
+<td>760M (8)</td>
+<td>16</td>
+<td>65</td>
+</tr>
+<tr>
+<th scope="row"><a href="https://www.amd.com/en/products/processors/desktops/ryzen/8000-series/amd-ryzen-5-8495g.html">Ryzen 5 8495G</a></th>
+<td>6 / 12</td>
+<td>3.4 / 4.9</td>
+<td>16</td>
+<td>740M (4)</td>
+<td>None</td>
+<td>65</td>
+</tr>
+<tr>
+<th scope="row"><a href="https://www.amd.com/en/products/processors/desktops/ryzen/8000-series/amd-ryzen-5-8495ge.html">Ryzen 5 8495GE</a></th>
+<td>6 / 12</td>
+<td>3.3 / 4.9</td>
+<td>16</td>
+<td>740M (4)</td>
+<td>None</td>
+<td>35</td>
+</tr>
+<tr>
+<th scope="row"><a href="https://www.amd.com/en/products/processors/desktops/ryzen/8000-series/amd-ryzen-5-8395f.html">Ryzen 5 8395F</a></th>
+<td>6 / 12</td>
+<td>4.1 / 4.6</td>
+<td>16</td>
+<td>None</td>
+<td>None</td>
+<td>65</td>
+</tr>
+<tr>
+<th scope="row"><a href="https://www.amd.com/en/products/processors/desktops/ryzen/8000-series/amd-ryzen-3-8295ge.html">Ryzen 3 8295GE</a></th>
+<td>4 / 8</td>
+<td>3.4 / 4.8</td>
+<td>8</td>
+<td>740M (4)</td>
+<td>None</td>
+<td>35</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Source: AMD product specifications. Integrated graphics are Radeon models; F-series processors require discrete graphics. Boost clocks and NPU performance are maximum values. NPU capabilities are unchanged from their predecessors. </em></p><p><a href="https://arstechnica.com/gadgets/2026/12/amd-gives-ryzen-8000-lineup-a-second-run-with-seven-new-variants/">Read full article</a></p>
+<p><a href="https://arstechnica.com/gadgets/2026/12/amd-gives-ryzen-8000-lineup-a-second-run-with-seven-new-variants/#comments">Comments</a></p>
+]]>
+                        </content:encoded>
+                                    
+                                    <slash:comments>70</slash:comments>
+                
+                
+                <media:content url="https://cdn.arstechnica.net/wp-content/uploads/2026/12/AMD_Ryzen_8000_G-Series-Processors.png" type="image/png" medium="image">
+<media:thumbnail url="https://cdn.arstechnica.net/wp-content/uploads/2026/12/AMD_Ryzen_8000_G-Series-Processors-500x426.png" width="500" height="426" />
+<media:credit>AMD</media:credit></media:content>
+            </item>
+                    <item>
+                <title>Amazon just broke its own record for the largest launch contract in history</title>
+                <link>https://arstechnica.com/space/2026/12/amazon-just-broke-its-own-record-for-the-largest-launch-contract-in-history/</link>
+                                    <comments>https://arstechnica.com/space/2026/12/amazon-just-broke-its-own-record-for-the-largest-launch-contract-in-history/#comments</comments>
+                
+                <dc:creator>
+                    <![CDATA[Stephen Clark]]>
+                </dc:creator>
+                <pubDate>Thu, 03 Dec 2026 10:31:08 +0000</pubDate>
+                		<category><![CDATA[Space]]></category>
+		<category><![CDATA[Amazon]]></category>
+		<category><![CDATA[amazon leo]]></category>
+		<category><![CDATA[blue origin]]></category>
+		<category><![CDATA[broadband]]></category>
+		<category><![CDATA[Commercial space]]></category>
+		<category><![CDATA[launch]]></category>
+		<category><![CDATA[new glenn]]></category>
+                <guid isPermaLink="true">https://arstechnica.com/space/2026/12/amazon-just-broke-its-own-record-for-the-largest-launch-contract-in-history/</guid>
+
+                                    <description>
+                        <![CDATA[Blue Origin will supplant United Launch Alliance as Amazon Leo's leading launch provider.]]>
+                    </description>
+                                                                <content:encoded>
+                            <![CDATA[<p>Amazon and Blue Origin, the top two contributors to Jeff Bezos' net worth, announced a deal Thursday to launch more than 5,000 next-generation broadband satellites on 120 flights of the New Glenn rocket.</p>
+<p>The launches are set to begin in 2029, with 50 flights on Blue Origin's existing New Glenn 7x2 rocket and 70 missions on the supercharged, <a href="https://arstechnica.com/space/2025/11/blue-origin-says-its-just-getting-started-with-the-new-glenn-rocket/">yet-to-fly New Glenn 9x4</a>, with nine booster engines, four upper stage engines, and a larger payload fairing volume.</p>
+<p>Before Thursday, Amazon's launch bookings totaled a little more than 100 rocket flights with a mix of launch providers: <span class="s1">United Launch Alliance, Arianespace, Blue Origin, and SpaceX. Those launches are </span>deploying Amazon's initial constellation of more than 3,200 satellites. The new order with Blue Origin will cover Amazon's needs for fielding the second generation of Amazon Leo Internet and direct-to-device satellites for mobility services.</p><p><a href="https://arstechnica.com/space/2026/12/amazon-just-broke-its-own-record-for-the-largest-launch-contract-in-history/">Read full article</a></p>
+<p><a href="https://arstechnica.com/space/2026/12/amazon-just-broke-its-own-record-for-the-largest-launch-contract-in-history/#comments">Comments</a></p>
+]]>
+                        </content:encoded>
+                                    
+                                    <slash:comments>65</slash:comments>
+                
+                
+                <media:content url="https://cdn.arstechnica.net/wp-content/uploads/2026/12/Gallery-NG3_VerticalNight2-1152x648-1796284192.jpg" type="image/jpeg" medium="image" width="1152" height="648">
+<media:thumbnail url="https://cdn.arstechnica.net/wp-content/uploads/2026/12/Gallery-NG3_VerticalNight2-500x500.jpg" width="500" height="500" />
+<media:credit>Blue Origin</media:credit><media:text>File photo of a Blue Origin New Glenn rocket on its launch pad at Cape Canaveral Space Force Station, Florida.</media:text></media:content>
+            </item>
+                    <item>
+                <title>Here&#039;s what we know about China&#039;s recent test of a space weapon</title>
+                <link>https://arstechnica.com/space/2026/12/pentagon-official-confirms-report-of-chinese-space-weapon-demo/</link>
+                                    <comments>https://arstechnica.com/space/2026/12/pentagon-official-confirms-report-of-chinese-space-weapon-demo/#comments</comments>
+                
+                <dc:creator>
+                    <![CDATA[Stephen Clark]]>
+                </dc:creator>
+                <pubDate>Thu, 03 Dec 2026 00:54:35 +0000</pubDate>
+                		<category><![CDATA[Space]]></category>
+		<category><![CDATA[anti-satellite weapon]]></category>
+		<category><![CDATA[china]]></category>
+		<category><![CDATA[military space]]></category>
+		<category><![CDATA[space warfare]]></category>
+		<category><![CDATA[space weapons]]></category>
+                <guid isPermaLink="true">https://arstechnica.com/space/2026/12/pentagon-official-confirms-report-of-chinese-space-weapon-demo/</guid>
+
+                                    <description>
+                        <![CDATA[The test unfolded several hundred miles above Earth in late October.]]>
+                    </description>
+                                                                <content:encoded>
+                            <![CDATA[<p>China has tested a space-based weapon, the Pentagon confirmed Wednesday, in another sign of the accelerating militarization of space. The orbital test follows an admission by the US military in September that it has deployed its own space weapons.</p>
+<p>The Chinese weapon demonstration was <a href="https://www.reuters.com/business/media-telecom/china-tested-new-space-weapon-orbit-october-sources-say-2026-12-01/">first reported by Reuters</a> on Tuesday, citing four people familiar with the matter. Reuters reported the test took place in late October in low-Earth orbit, adding that it appeared to be part of a kinetic weapon system capable of attacking another satellite with a missile or projectile.</p>
+<p>A Pentagon official confirmed the US military is "aware" of the test, without disclosing any details. "This event demonstrates that space is broadly recognized and treated as a warfighting domain and emphasizes that China is actively developing weapons capabilities that threaten US national security interests," the US official said.</p><p><a href="https://arstechnica.com/space/2026/12/pentagon-official-confirms-report-of-chinese-space-weapon-demo/">Read full article</a></p>
+<p><a href="https://arstechnica.com/space/2026/12/pentagon-official-confirms-report-of-chinese-space-weapon-demo/#comments">Comments</a></p>
+]]>
+                        </content:encoded>
+                                    
+                                    <slash:comments>69</slash:comments>
+                
+                
+                <media:content url="https://cdn.arstechnica.net/wp-content/uploads/2026/12/GettyImages-2268527287-1152x648.jpg" type="image/jpeg" medium="image" width="1152" height="648">
+<media:thumbnail url="https://cdn.arstechnica.net/wp-content/uploads/2026/12/GettyImages-2268527287-500x500.jpg" width="500" height="500" />
+<media:text>A Long March 2C rocket lifts off March 27, 2026, from the Jiuquan Satellite Launch Center in northwestern China carrying the Shiyan-33 satellite.</media:text></media:content>
+            </item>
+                    <item>
+                <title>Our 24 favorite Michael Caine performances</title>
+                <link>https://arstechnica.com/features/2026/12/our-24-favorite-michael-caine-performances/</link>
+                                    <comments>https://arstechnica.com/features/2026/12/our-24-favorite-michael-caine-performances/#comments</comments>
+                
+                <dc:creator>
+                    <![CDATA[Jennifer Ouellette]]>
+                </dc:creator>
+                <pubDate>Wed, 02 Dec 2026 21:59:12 +0000</pubDate>
+                		<category><![CDATA[Culture]]></category>
+		<category><![CDATA[Features]]></category>
+		<category><![CDATA[entertainment]]></category>
+		<category><![CDATA[film]]></category>
+		<category><![CDATA[listicles]]></category>
+		<category><![CDATA[Michael Caine]]></category>
+		<category><![CDATA[Obituaries]]></category>
+                <guid isPermaLink="true">https://arstechnica.com/features/2026/12/our-24-favorite-michael-caine-performances/</guid>
+
+                                    <description>
+                        <![CDATA[The beloved actor and two-time Oscar winner died at the age of 93.]]>
+                    </description>
+                                                                <content:encoded>
+                            <![CDATA[<p>Beloved legendary actor Sir Michael Caine, a two-time Oscar winner, has <a href="https://www.nytimes.com/2026/12/01/movies/michael-caine-dead.html">died at 93</a>. No cause of death has been disclosed, but the actor had been in poor health in recent years. He is survived by his wife, Shakira Baksh; daughters Dominique and Natasha Haleema; and several grandchildren.</p>
+<p>“It is with great sadness we share the news that Sir Michael Caine died peacefully this morning as he would have wished; at home, surrounded by his family—his beloved wife, Shakira, his children and grandchildren, all of whom he loved so very much,” the family <a href="https://deadline.com/2026/12/michael-caine-dead-2-1237237066/">said in a statement</a>.</p>
+<p>Born Maurice Micklewhite Jr. in 1933, Caine started his career on the stage in Suffolk under the stage name Michael Scott, moving to London in 1954 to pursue film roles. When he learned another actor was named Michael Scott, his agent advised him to change his name. <em>The Caine Mutiny Court-Martial</em> happened to be playing at a local cinema, so he chose to go by Michael Caine.</p><p><a href="https://arstechnica.com/features/2026/12/our-24-favorite-michael-caine-performances/">Read full article</a></p>
+<p><a href="https://arstechnica.com/features/2026/12/our-24-favorite-michael-caine-performances/#comments">Comments</a></p>
+]]>
+                        </content:encoded>
+                                    
+                                    <slash:comments>138</slash:comments>
+                
+                
+                <media:content url="https://cdn.arstechnica.net/wp-content/uploads/2026/12/caineTOP-1152x648-1796162488.jpg" type="image/jpeg" medium="image" width="1152" height="648">
+<media:thumbnail url="https://cdn.arstechnica.net/wp-content/uploads/2026/12/caineTOP-500x500.jpg" width="500" height="500" />
+<media:credit>Warner Bros.</media:credit><media:text>Michael Caine in &lt;em&gt;Inception&lt;/em&gt; (2010).</media:text></media:content>
+            </item>
+            </channel>
+</rss>
