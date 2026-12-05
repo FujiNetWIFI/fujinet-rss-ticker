@@ -23,6 +23,11 @@ Each look:
   tms      {hex: TMS9918 colour}, the same for the Adam (tools/tmsmast.py)
   tms_card {field: TMS9918 colour}: a card colour of the Adam's, where one
            hex is two fields that the TMS can't both show
+  a2       {hex: "black" | "white" | "violet" | "green" | "blue" | "orange"}:
+           the Apple II's HGR colour, where the nearest isn't right
+           (tools/a2mast.py)
+  a2_card  {"title" | "who" | "cursor": hue name}: the Apple II's headline,
+           byline or cursor hue, where a2mast's choice isn't right
 """
 
 VERDANA_B = "/usr/share/fonts/TTF/Verdanab.TTF"
@@ -75,16 +80,19 @@ LOOKS = {
                rules=[("#990F3D", 2)],
                card=light("#33302E", "#990F3D", "#990F3D", body="#66605C", bg="#FFF1E5"),
                atari={"#FFF1E5": 0x3E, "#990F3D": 0x44},
+               a2={"#990F3D": "violet"}, a2_card={"who": "blue"},
                cga=dict(bg=15, pal=1, hi=0), cga_card={"body": 2}),
     "xkcd": dict(logo="xkcd.png", bg=WHITE, colors=["#6E7B91", BLACK], height=30,
                  rules=[("#6E7B91", 2)],
                  card=light(BLACK, "#4E5B71", "#6E7B91", body="#333333"),
                  atari={"#6E7B91": 0x96, "#4E5B71": 0x94},
+                 a2={"#6E7B91": "black"},
                  cga=dict(bg=8, pal=1, hi=1)),
     "guardian": dict(logo="guardian.svg", bg="#052962", colors=[WHITE], height=32,
                      rules=[("#FFE500", 2)],
                      card=dark("#052962", "#FFE500", "#FFE500", body="#C1D8FC"),
                      atari={"#FFE500": 0x1E, "#C1D8FC": 0x9C},
+                     a2={"#052962": "black"},
                      cga=dict(bg=1, pal=1, hi=1), rgbi={"#052962": 1}),
     "verge": dict(logo="verge.svg", bg="#131313", colors=[WHITE], height=24,
                   rules=[("#3CFFD0", 2), ("#5200FF", 2)],
@@ -97,7 +105,8 @@ LOOKS = {
                       cga=dict(bg=1, pal=1, hi=1)),
     "df": dict(logo="df.png", bg="#4A525A", colors=["#DDDDDD"], height=36,
                rules=[("#606870", 2)],
-               card=dark("#4A525A", "#9FB0C0", "#DDDDDD", title="#EEEEEE", body="#CCCCCC")),
+               card=dark("#4A525A", "#9FB0C0", "#DDDDDD", title="#EEEEEE", body="#CCCCCC"),
+               a2_card={"title": "blue"}),
     "aljazeera": dict(logo="aljazeera.svg", bg=WHITE, colors=["#FA9000"], height=30,
                       crop=(0, 0.37), text=("ALJAZEERA", DEJAVU_B, "#FA9000"),
                       rules=[("#FA9000", 2)],
@@ -137,7 +146,8 @@ LOOKS = {
     "mittr": dict(logo="mittr.svg", bg="#130524", colors=[WHITE], height=24,
                   rules=[(WHITE, 2)],
                   card=dark("#130524", "#B8A9D9", WHITE),
-                  atari={"#130524": 0x52, "#B8A9D9": 0x6A}),
+                  atari={"#130524": 0x52, "#B8A9D9": 0x6A},
+                  a2_card={"title": "violet", "who": "blue"}),
     "csstricks": dict(logo="csstricks.svg", bg=WHITE, colors=["#FF7A18", "#C02060", "#111111"],
                       height=30, crop=(0, 0.36), text=("CSS-TRICKS", DEJAVU_B, "#111111"),
                       rules=[("#FF7A18", 2)],

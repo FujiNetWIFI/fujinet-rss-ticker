@@ -2,8 +2,9 @@
 
 The newest posts from 21 news, tech and other feeds, typed out as a ticker
 on an Atari 5200 with a FujiNet cart, an Atari 400/800/XL/XE (48K), a
-TRS-80 Color Computer 1, 2 or 3, a Coleco Adam, or an IBM PC or compatible
-(CGA, PCjr or Tandy 1000, VGA or MCGA), with a FujiNet. It is built on
+TRS-80 Color Computer 1, 2 or 3, a Coleco Adam, an IBM PC or compatible
+(CGA, PCjr or Tandy 1000, VGA or MCGA), or an Apple II+, //e, //c or IIgs,
+with a FujiNet. It is built on
 fujinet-atariage-ticker, with the same look and
 behaviour.
 
@@ -36,6 +37,12 @@ Reuters' palette.*
 ![The ticker on a PC with VGA](docs/ticker-msdos-vga.png)
 
 *A PC with VGA (TICKVGA.EXE), in MAME.*
+
+![The ticker on an Apple II](docs/ticker-apple2.png)
+
+*An Apple //e, in AppleWin's core (FujiNet Go Apple II's) as a composite
+monitor shows it, on the live feeds: HGR, the headline and byline in
+artifact colour, the body in white.*
 
 ## What it does
 
@@ -157,6 +164,24 @@ RS232:
 - MCGA: DOSBox-X's, which TSEL takes to TICKVGA (looked at by eye);
 - speed in 86Box (below).
 
+The Apple II, in AppleWin's core with an in-process FujiNet on SmartPort
+(`emu/apple2/run.sh`), and in MAME (`emu/apple2/sim.py`):
+- one live rotation of all 21 feeds (an enhanced //e). TechCrunch (403) and
+  the Guardian (406) refused this host, as they did the PC's, so their error
+  rows were typed; every other feed was shown;
+- 25 minutes against fakefeed (5 s visits), with every added post shown
+  once (62 of 62);
+- error and long-body runs: each error typed once though asked three times;
+  9K bodies close the feed, which opens again and finds the next post by
+  key;
+- ESC: the FujiNet boots CONFIG, whose host list comes up;
+- canned posts in MAME on an enhanced //e (with and without a
+  Mockingboard), a //c and a II+, each on its own clock; the self-test
+  build: 0 BAD; sound (WAV): a click a character, the chime's 888 and
+  1300 Hz, silence while idle;
+- the stacks: the C stack went 77 bytes deep of its 256, the 6502's under
+  128.
+
 ## Building
 
 ```
@@ -165,6 +190,7 @@ defoogi make atari   # r2r/atari/rss-ticker.com (an XEX) and rss-ticker.atr (boo
 defoogi make coco    # r2r/coco/rss-ticker.dsk: TICKER.BIN and AUTOEXEC.BAS
 defoogi make adam    # r2r/adam/rss-ticker.ddp
 defoogi make msdos   # r2r/msdos/rss-ticker.img: TICKER.EXE, TICKERJR.EXE, TICKVGA.EXE, TSEL.COM
+defoogi make apple2  # r2r/apple2/rss-ticker.po: ProDOS, TICKER.SYSTEM and TICKER
 make test            # fold, date and pick on the host, over every saved feed; the PC's LZ
 make mast            # regenerate the mastheads (Pillow, rsvg-convert; XRoar's source for the CoCo preview)
 ```
@@ -175,13 +201,15 @@ The 5200 builds on the host. It needs:
   which has the 5200 bus, the crt0 that skips the BIOS title, and the keypad;
 - `mekkogx/`, vendored from fk-5200, which has the atari5200 platform.
 
-The 800, the CoCo, the Adam and the PC build in defoogi, which has
-mekkogx's `atr`, CMOC, decb, z88dk, Open Watcom and mtools. Their
+The 800, the CoCo, the Adam, the PC and the Apple II build in defoogi,
+which has mekkogx's `atr`, CMOC, decb, z88dk, Open Watcom, mtools and
+AppleCommander. Their
 fujinet-lib is release 5.1.1, downloaded into `_cache`.
 
 `src/gen/feeds.c` (the feed table) is written again on every build. The
 mastheads (`src/atari/gen/mast.s`, `src/coco/gen/mast.c`,
-`src/adam/gen/mast.c`, `src/msdos/*/gen/mast.c`) are checked in, so a
+`src/adam/gen/mast.c`, `src/msdos/*/gen/mast.c`, `src/apple2/gen/mast.c`)
+are checked in, so a
 build doesn't need Pillow.
 
 Test builds take `TICKER_DEFS`. Delete `build/` between variants:
@@ -371,6 +399,60 @@ and no faster on the others, than Watcom's `_fmemmove`. The LZ copies are
 `rep movsb`: Watcom's C loop kept both far pointers in memory, and the
 PCjr's mastheads took 1.6 s.
 
+### The Apple II
+
+The Apple's version runs on a II+, //e, //c or IIgs with 64K, from a ProDOS
+disk, and draws the whole screen in HGR page 1 (280 x 192):
+
+```
+lines 0-39    the masthead, in artifact colour
+lines 40-191  19 rows of 20 columns: each cell 2 bytes (14 dots) by 8 lines,
+              the headline and byline in the feed's hues, the body in white,
+              on black; a row keeps its hues as it scrolls up
+```
+
+- **Why 20 columns:** a coloured HGR pixel is two dots, so a coloured letter
+  gets half the dots of a white one. A 14-dot cell is 7 colour pixels: a 5 x 7
+  letter and a gap of 2. At 40 columns a coloured letter would be 3 pixels
+  wide, every other pair touching. (The Ataris have 20 columns too.)
+- **One font for white and colour** (`tools/a2font.py`): 5 x 7 with lower
+  case, on "fat pixels" two dots wide. White lights both dots, so strokes
+  and gaps are two dots and a colour monitor shows them white and black. A
+  hue keeps only its own dots: the cell's left byte ANDed with $55 and the
+  right with $2A for violet (blue with bit 7 set), the other way for green
+  (orange). Each row sets its own bit 7, so any row can take any hue.
+- **Colours:** the headline is the brand's hue, the byline another (the
+  card's, or the headline's complement: violet-green, blue-orange), the
+  cursor the brand's (`tools/a2mast.py`, overrides in `looks.py`'s `a2`
+  and `a2_card`).
+- **Scrolling:** there is no hardware scroll, so a new row copies lines
+  48-191 up 8 lines (`src/apple2/hgr.s`, about 70K cycles).
+- **The frame clock** (`src/apple2/clock.s`): nothing interrupts the ticker,
+  so every wait calls `frame_tick`, which counts what passed since the last
+  call. With a Mockingboard it counts its 6522's timer, exactly. Otherwise:
+  the //e's VBL flag ($C019), polled; the IIgs's, the other way up; the //c's,
+  which latches; and on a II+, which has none, a quarter of a frame spun a
+  call. Polled, a long scroll or chime loses frames, which only makes a
+  wait longer. The cursor blinks from the same calls, so it holds still
+  while the ticker talks to the FujiNet.
+- **Finding a Mockingboard:** a 6522's port A direction register must read
+  back $55 and $AA, and then its timer must count. The timer alone isn't
+  enough: an empty slot reads the floating bus, which passed the timer test
+  in MAME's II+.
+- **Sound:** the speaker. A tick is four clicks; the chime 888 Hz for 0.1 s,
+  then 1300 Hz.
+- **Quitting:** ESC sets the FujiNet to boot CONFIG, switches the ROM in,
+  spoils the power-up byte and jumps through the reset vector: a cold start.
+- **Memory** (`src/apple2/ticker.cfg`): `date.c`, `feed.c` and `pick.c` go
+  under HGR at $0803-$1FFF, the rest at $4000-$BDFF, with the C stack
+  above it. `TICKER.SYSTEM` (`tools/apple2/loader.s`, from
+  fujinet-fujibarrage) loads it around the HGR page; cc65's own loader
+  would cap it at $BB00.
+- **SmartPort:** fujinet-lib 5.1.1 sends a CONTROL before every STATUS: two
+  bus transactions, each holding the machine. `src/feed.c` polls bytes
+  waiting with `sp_status_nw` itself on the Apple (as fujinet-fujiblast
+  does), which takes a third off a date query's calls.
+
 ## Mastheads
 
 On the Ataris, `tools/mkmast.py` draws each masthead from the logo in
@@ -433,6 +515,21 @@ while that feed's masthead is up.
 ![The PC's PCjr and Tandy mastheads](docs/msdos-jr-mastheads.png)
 
 ![The PC's VGA mastheads](docs/msdos-vga-mastheads.png)
+
+The Apple's are drawn by `tools/a2mast.py`, with mkmast's drawing at 280 x
+40 dots (each about 0.91 as wide as tall). Each of the look's colours
+becomes black, white or a hue, a grey by its lightness; each dot takes the
+nearest look colour, and is lit if that is white, or a hue on whose phase
+the dot falls. Bit 7 goes with the majority of a byte's hue dots. A white dot
+with no lit neighbour would show as a hue between two black strokes, so it
+takes its brighter neighbour with it. They pack to 8.4K with the same LZ77
+code, unpacked by `src/apple2/hgr.s`. `make mast` also writes
+`docs/apple2-mastheads.png` and the font sheet `docs/apple2-font.png`, on
+`tools/hgr.py`'s NTSC model (from fujinet-fujiblast).
+
+![The Apple II mastheads](docs/apple2-mastheads.png)
+
+![The Apple II font](docs/apple2-font.png)
 
 ## Testing
 
@@ -538,6 +635,35 @@ VM="$HOME/Vintage/IBM 4860 PCjr" emu/dos/86box.sh /tmp/speedjr
 MAME's 8088 runs 2-3 times too fast to time anything, so speed comes from
 86Box only.
 
+The Apple II's live rig is `emu/apple2/run.sh`. `emu/apple2/a2rig.c` (from
+fujinet-fujibarrage) is AppleWin's core from fujinet-go-apple2-desktop's
+`build/core`, an enhanced //e with a Mockingboard, with that desktop's
+`libfujinet.so` in the same process on SmartPort over SLIP, and fakefeed, in
+a namespace. It dumps main RAM every `EVERY` frames once no row is half
+drawn, and saves AppleWin's composite picture every `SNAP`;
+`emu/apple2/screen.py` decodes the dumps into the same log, and draws HGR
+pictures of its own. fakefeed adds posts by request, so `FAST=1` (frames
+flat out) is fine there: 25 emulated minutes take about a minute. AppleWin
+answers SmartPort in no emulated time, so the rig can't time the bus.
+`STACKS=1` reports how deep both stacks went.
+
+`emu/apple2/sim.py` runs a canned or self-test build in MAME, with no
+FujiNet: `MACHINE` is `apple2ee` (default), `apple2c` or `apple2p` (a II+),
+`NOMOCK=1` empties slot 4, `KEYS` types (`\e` is ESC), `WAV=1` records.
+MAME's //c reports a Mockingboard too: `-DFORCE_CLK=2` tests its VBL.
+
+```
+defoogi make apple2 TICKER_DEFS=-DVISIT_SECS=5 FEED_BASE=http://127.0.0.1:8099/
+FAST=1 SECS=1500 emu/apple2/run.sh /tmp/soak2 --add-each 2
+emu/check_posts.py /tmp/soak2
+FAST=1 SECS=1500 emu/apple2/run.sh /tmp/err2 --add-each 2 --status bbc=403 --status techcrunch=429 --status reuters=503 --status kottke=200
+FAST=1 SECS=1500 emu/apple2/run.sh /tmp/long2 --add-each 2 --burst 2 --long 9000 --feeds wired,ars,verge,npr
+FAST=1 SECS=90 KEYS=keys emu/apple2/run.sh /tmp/esc2      # keys: "60 27" (ESC)
+defoogi make apple2 TICKER_DEFS='-DTICKER_FAKE_DATA -DVISIT_SECS=5'
+MACHINE=apple2p NOMOCK=1 SECS=40 emu/apple2/sim.py /tmp/iip
+LIVE=1 SECS=1500 SNAP=600 emu/apple2/run.sh /tmp/live2    # a plain build; once, never in a loop
+```
+
 ```
 SECS=900 EVERY=4 POKEY=1 emu/atari/rig.sh /tmp/soak8 --add-each 1 --insert-at 3
 emu/check_posts.py /tmp/soak8
@@ -562,8 +688,9 @@ SECS=150 GTIA=1 POKEY=1 PAL=1 emu/atari/rig.sh /tmp/pal8   # (a canned build)
   every byte of the query, NULs included, as of 2026-12. A query padded to
   256 bytes, as SIO clients send it, then matches nothing. `src/feed.c` sends
   `strlen` bytes on the 5200 and the PC (whose INT F5h goes to FujiBus
-  too), and on the Adam, where AdamNet would spend 30 ms a query on the
-  padding.
+  too), and on the Adam and the Apple II, where AdamNet and SmartPort would
+  spend time on the padding (SmartPort's firmware cuts a query at its first
+  NUL anyway).
 - **The parser's line ending is set to `$FF`.** UTF-8 never uses that byte.
   Otherwise it is `$9B` on the cart and CR LF on fujinet-pc.
 - **Entities are decoded on the Atari.** Feeds encode some entities twice (Al
@@ -587,6 +714,7 @@ SECS=150 GTIA=1 POKEY=1 PAL=1 emu/atari/rig.sh /tmp/pal8   # (a canned build)
 | `src/coco/` | the CoCo: screen, IRQ clock, keys, sound, CONFIG; CMOC header shims; mastheads |
 | `src/adam/` | the Adam: screen and glyph cache, keys, CONFIG (`scr.c`); VDP writers, NMI, sound, LZ unpacker (`vdp.asm`); mastheads |
 | `src/msdos/` | the PC: plat.h over a screen (`scr.c`), the machine, keys, CONFIG (`plat.c`), the 60 Hz clock (`timer.asm`), LZ (`unlz.c`); `cga/`, `jr/`, `vga/` each build's screen and mastheads; `spk/` the speaker, `jr/snd.c` the SN76496 |
-| `tools/` | `feeds.py`, `looks.py`, `mkfeeds.py`, `mkmast.py`, `cocomast.py`, `tmsmast.py`, `dosmast.py`, `mkvectors.py`, `fakefeed.py`; `vdg.py` draws VDG screens; `adam_end.py` checks the Adam program's size; `dos/tsel.asm` the PC's program picker |
+| `src/apple2/` | the Apple II: plat.h's screen (`scr.c`); the machine, ESC, sound, CONFIG (`plat.c`); HGR cells, scroll and LZ (`hgr.s`); the clock, Mockingboard detection and speaker (`clock.s`); linker config; font and mastheads |
+| `tools/` | `feeds.py`, `looks.py`, `mkfeeds.py`, `mkmast.py`, `cocomast.py`, `tmsmast.py`, `dosmast.py`, `a2font.py`, `a2mast.py`, `mkvectors.py`, `fakefeed.py`; `vdg.py` draws VDG screens; `hgr.py` HGR bytes and an NTSC picture of them; `adam_end.py` checks the Adam program's size; `dos/tsel.asm` the PC's program picker; `apple2/loader.s` the Apple's TICKER.SYSTEM |
 | `assets/logos/` | the logos, and where each came from |
-| `emu/` | the MAME rig (5200), `emu/atari/` the atari800 rig, `emu/coco/` the CoCo's MAME rig, `emu/adam/` the Adam's adamcore rig, `emu/dos/` the PC's MAME and 86Box rigs |
+| `emu/` | the MAME rig (5200), `emu/atari/` the atari800 rig, `emu/coco/` the CoCo's MAME rig, `emu/adam/` the Adam's adamcore rig, `emu/dos/` the PC's MAME and 86Box rigs, `emu/apple2/` the Apple II's AppleWin and MAME rigs |

@@ -14,13 +14,18 @@ PRODUCT = rss-ticker
 #                     r2r/msdos/rss-ticker.img, a 360K disk: TICKER.EXE (CGA),
 #                     TICKERJR.EXE (PCjr, Tandy 1000), TICKVGA.EXE (VGA,
 #                     MCGA), and TSEL.COM, which AUTOEXEC.BAT runs to pick one
+#   defoogi make apple2
+#                     r2r/apple2/rss-ticker.po, a ProDOS disk: TICKER.SYSTEM
+#                     (tools/apple2/loader.s) loads TICKER (an Apple II+,
+#                     //e, //c or IIgs, 64K: HGR with artifact colour)
 #   make test         src/fold.c, date.c, pick.c on the host, over every
 #                     saved feed in tests/data/feeds; src/msdos/unlz.c over
 #                     the PC's mastheads
 #   make feeds        regenerate src/gen/feeds.c (tools/feeds.py)
 #   make mast         regenerate the mastheads (Pillow, rsvg-convert): the
 #                     Ataris', the CoCo's, the Adam's and the PC's; and the
-#                     Adam's font (src/adam/gen/font.c, tools/adamfont.py)
+#                     Adam's font (src/adam/gen/font.c, tools/adamfont.py);
+#                     the Apple II's (tools/a2font.py, tools/a2mast.py)
 #
 # The two Ataris share src/atari: the same ANTIC, GTIA and POKEY at other
 # addresses, and other OS vectors (src/atari/screen.inc, .ifdef
@@ -37,12 +42,12 @@ PRODUCT = rss-ticker
 #   make atari5200 FEED_BASE=http://127.0.0.1:8099/   (the rig's fakefeed)
 # Every build writes src/gen/feeds.c again, so a plain build always has the
 # real URLs.
-PLATFORMS = atari5200 atari coco adam msdos
+PLATFORMS = atari5200 atari coco adam msdos apple2
 
 # SRC_DIRS may use the literal %PLATFORM% token.
 SRC_DIRS = src src/gen src/%PLATFORM% src/%PLATFORM%/gen
 
-ifneq ($(filter atari coco adam msdos,$(PLATFORM)),)
+ifneq ($(filter atari coco adam msdos apple2,$(PLATFORM)),)
   # 5.0.0 is the first release with PARSER_XML; the FujiNet must run
   # firmware from 2026-09-16 (#1557) or later for its XML parser.
   FUJINET_LIB = 5.1.1
@@ -134,7 +139,37 @@ LDFLAGS_EXTRA_MSDOS = OPTION map=build/$(PRODUCT)-msdos.map OPTION stack=2048
 ASFLAGS_EXTRA_MSDOS = -zq -0
 DISK_EXTRA_FILES_MSDOS = r2r/msdos/tsel.com
 
+# ---- Apple II (II+, //e, //c, IIgs; 64K): HGR page 1 with artifact colour
+# (src/apple2), cc65. A ProDOS disk: TICKER.SYSTEM (tools/apple2/loader.s,
+# in place of cc65's loader.system, which caps a program at $BB00) loads
+# TICKER around HGR page 1 and runs it; no BASIC.SYSTEM. Memory:
+# src/apple2/ticker.cfg. 20 columns: fold.h's WRAP_W.
+CFLAGS_EXTRA_APPLE2 = -Os -DSCAN_STOP $(TICKER_DEFS)
+LDFLAGS_EXTRA_APPLE2 = -C src/apple2/ticker.cfg -m r2r/apple2/$(PRODUCT).map
+EXECUTABLE_EXTRA_DEPS_APPLE2 = src/apple2/ticker.cfg
+ifeq ($(PLATFORM),apple2)
+  # ProDOS names: TICKER, not rss-ticker (apple2/disk-post)
+  DISK_EXECUTABLES :=
+  DISK_BASIC_SYSTEM :=
+  DISK_EXTRA_DEPS += r2r/apple2/$(PRODUCT).a2s build/a2loader.bin Makefile
+endif
+
 include mekkogx/toplevel-rules.mk
+
+# $4000-$BDFF can't hold it all: date.c, feed.c and pick.c go under HGR
+# page 1 ($0803-$1FFF). (Make doesn't see a change here: delete their .o.)
+A2OBJ = build/$(PRODUCT)/apple2/src
+$(A2OBJ)/date.o $(A2OBJ)/feed.o $(A2OBJ)/pick.o: CFLAGS += --code-name LOWCODE --rodata-name LOWDATA
+
+build/a2loader.bin: tools/apple2/loader.s tools/apple2/loader.cfg
+	@mkdir -p build
+	ca65 -o build/a2loader.o tools/apple2/loader.s
+	ld65 -C tools/apple2/loader.cfg -o $@ build/a2loader.o
+
+apple2/disk-post::
+	ac -n $(DISK) TICKER
+	ac -as $(DISK) TICKER < r2r/apple2/$(PRODUCT).a2s
+	ac -p $(DISK) TICKER.SYSTEM SYS 0x2000 < build/a2loader.bin
 
 r2r/msdos/tsel.com: tools/dos/tsel.asm
 	@mkdir -p build r2r/msdos
@@ -159,7 +194,7 @@ coco/disk-post::
 # the feed table, before every build (mkfeeds.py leaves an unchanged file
 # alone, so nothing rebuilds for nothing)
 $(R2R_DIR)/atari5200/$(MEKKO_TARGET) $(R2R_DIR)/atari/$(MEKKO_TARGET) $(R2R_DIR)/coco/$(MEKKO_TARGET) \
-$(R2R_DIR)/adam/$(MEKKO_TARGET) $(R2R_DIR)/msdos/$(MEKKO_TARGET): feeds
+$(R2R_DIR)/adam/$(MEKKO_TARGET) $(R2R_DIR)/msdos/$(MEKKO_TARGET) $(R2R_DIR)/apple2/$(MEKKO_TARGET): feeds
 
 HOST_SRC = src/fold.c src/date.c src/pick.c
 
@@ -194,3 +229,5 @@ mast:
 	python3 -I tools/adamfont.py
 	python3 -I tools/tmsmast.py
 	python3 -I tools/dosmast.py
+	python3 -I tools/a2font.py
+	python3 -I tools/a2mast.py

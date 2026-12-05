@@ -26,3 +26,4 @@ __pycache__/
 src/gen/
 emu/atari/asim
 emu/adam/adamrig
+emu/apple2/a2rig

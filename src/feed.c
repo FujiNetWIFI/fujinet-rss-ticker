@@ -152,12 +152,33 @@ static char     iobuf[IOBUF];   /* the URL, then queries and their answers */
    2026-12) takes every byte as the query, NULs too: a padded query then
    matches nothing. AdamNet sends what it is given too, at 62.5 kbit/s:
    the padding would cost 30 ms a query. So does the PC's FujiBus (INT
-   F5h: FUJINET.SYS, the ISA card), as the 5200's. */
-#if defined(__ATARI5200__) || defined(__ADAM__) || defined(__MSDOS__)
+   F5h: FUJINET.SYS, the ISA card), as the 5200's, and SmartPort (the
+   Apple II), whose firmware cuts a query at its first NUL. */
+#if defined(__ATARI5200__) || defined(__ADAM__) || defined(__MSDOS__) || defined(__APPLE2__)
 #define QUERY_LEN   strlen(iobuf)
 #else
 #define QUERY_LEN   IOBUF
 #endif
+#ifdef __APPLE2__
+/* fujinet-lib 5.1.1 sends a CONTROL before each SmartPort STATUS: two bus
+   transactions, each holding the machine, where the STATUS alone does
+   (FujiBlast's src/apple2/nstrans.c). Its SmartPort side is exported, but
+   not in its headers; the STATUS answers as NetworkStatus is laid out. */
+extern uint8_t sp_network, sp_nw_unit, sp_payload[];
+int8_t sp_status_nw(uint8_t dest, uint8_t statcode);
+
+static uint8_t poll_status(void)
+{
+    sp_nw_unit = UNIT;
+    if (sp_status_nw(sp_network, 'S'))
+        return 1;
+    memcpy(&nw_status, sp_payload, sizeof(nw_status));
+    return 0;
+}
+#else
+#define poll_status()   network_unit_status(UNIT, &nw_status)
+#endif
+
 static uint8_t  q_err;
 static uint16_t link_hash;
 static uint8_t  link_total;     /* its length, mod 256, line ending aside */
@@ -180,7 +201,7 @@ static uint16_t ask(sink_t sink, const uint8_t *full)
         return 0;
     }
     for (;;) {
-        if (network_unit_status(UNIT, &nw_status)) {
+        if (poll_status()) {
             q_err = FE_IO;
             break;
         }
