@@ -151,8 +151,9 @@ static char     iobuf[IOBUF];   /* the URL, then queries and their answers */
    bus) sends what it is given, and its firmware (rs232Network, as of
    2026-12) takes every byte as the query, NULs too: a padded query then
    matches nothing. AdamNet sends what it is given too, at 62.5 kbit/s:
-   the padding would cost 30 ms a query. */
-#if defined(__ATARI5200__) || defined(__ADAM__)
+   the padding would cost 30 ms a query. So does the PC's FujiBus (INT
+   F5h: FUJINET.SYS, the ISA card), as the 5200's. */
+#if defined(__ATARI5200__) || defined(__ADAM__) || defined(__MSDOS__)
 #define QUERY_LEN   strlen(iobuf)
 #else
 #define QUERY_LEN   IOBUF

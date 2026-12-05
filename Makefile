@@ -10,12 +10,17 @@ PRODUCT = rss-ticker
 #                     (10 RUNM"TICKER")
 #                     (CoCo 1, 2 and 3: the VDG's text screen)
 #   defoogi make adam r2r/adam/rss-ticker.ddp (the Coleco Adam: Graphics II)
+#   defoogi make msdos
+#                     r2r/msdos/rss-ticker.img, a 360K disk: TICKER.EXE (CGA),
+#                     TICKERJR.EXE (PCjr, Tandy 1000), TICKVGA.EXE (VGA,
+#                     MCGA), and TSEL.COM, which AUTOEXEC.BAT runs to pick one
 #   make test         src/fold.c, date.c, pick.c on the host, over every
-#                     saved feed in tests/data/feeds
+#                     saved feed in tests/data/feeds; src/msdos/unlz.c over
+#                     the PC's mastheads
 #   make feeds        regenerate src/gen/feeds.c (tools/feeds.py)
 #   make mast         regenerate the mastheads (Pillow, rsvg-convert): the
-#                     Ataris', the CoCo's and the Adam's; and the Adam's
-#                     font (src/adam/gen/font.c, tools/adamfont.py)
+#                     Ataris', the CoCo's, the Adam's and the PC's; and the
+#                     Adam's font (src/adam/gen/font.c, tools/adamfont.py)
 #
 # The two Ataris share src/atari: the same ANTIC, GTIA and POKEY at other
 # addresses, and other OS vectors (src/atari/screen.inc, .ifdef
@@ -32,12 +37,12 @@ PRODUCT = rss-ticker
 #   make atari5200 FEED_BASE=http://127.0.0.1:8099/   (the rig's fakefeed)
 # Every build writes src/gen/feeds.c again, so a plain build always has the
 # real URLs.
-PLATFORMS = atari5200 atari coco adam
+PLATFORMS = atari5200 atari coco adam msdos
 
 # SRC_DIRS may use the literal %PLATFORM% token.
 SRC_DIRS = src src/gen src/%PLATFORM% src/%PLATFORM%/gen
 
-ifneq ($(filter atari coco adam,$(PLATFORM)),)
+ifneq ($(filter atari coco adam msdos,$(PLATFORM)),)
   # 5.0.0 is the first release with PARSER_XML; the FujiNet must run
   # firmware from 2026-09-16 (#1557) or later for its XML parser.
   FUJINET_LIB = 5.1.1
@@ -100,7 +105,45 @@ ADAM_PRAGMAS = -pragma-define:CRT_ENABLE_NMI=2 -pragma-define:CRT_INITIALIZE_BSS
 CFLAGS_EXTRA_ADAM = -DWRAP_W=32 -DSCAN_STOP $(TICKER_DEFS)
 LDFLAGS_EXTRA_ADAM = -m $(ADAM_PRAGMAS)
 
+# ---- MS-DOS (an IBM PC, XT, AT, PCjr or compatible, 128K): three programs
+# on one disk (PRODUCTS), Open Watcom's small model, 8086 instructions. Each
+# is a screen of its own (src/msdos/<build>) over the rest of src/msdos:
+#   TICKER    CGA mode 4, each feed's palette; the speaker (src/msdos/spk)
+#   TICKERJR  the PCjr's and Tandy 1000's mode 9, 16 colours; the SN76496
+#   TICKVGA   VGA and MCGA mode 13h, 256 colours; the speaker
+# The FujiNet is INT F5h (FUJINET.SYS or the ISA card's ROM), through
+# fujinet-lib's msdos release. AUTOEXEC.BAT runs TSEL.COM
+# (tools/dos/tsel.asm), which types the one for the machine.
+# (The ticker_/tickerjr_/tickvga_ variables stay in here: mekkogx would add
+# a product's to every platform's pass of that name.)
+ifeq ($(PLATFORM),msdos)
+  PRODUCTS = ticker tickerjr tickvga
+  ticker_SRC_DIRS = src/msdos/cga src/msdos/cga/gen src/msdos/spk
+  ticker_CFLAGS = -DDOS_CGA
+  tickerjr_SRC_DIRS = src/msdos/jr src/msdos/jr/gen
+  tickerjr_CFLAGS = -DDOS_JR
+  tickvga_SRC_DIRS = src/msdos/vga src/msdos/vga/gen src/msdos/spk
+  tickvga_CFLAGS = -DDOS_VGA
+endif
+EXTRA_INCLUDE_MSDOS = src/msdos
+# (-ad names the object in the .d without its directory: -adt names it)
+CFLAGS_EXTRA_MSDOS = -zq -ms -os -s -zp1 -adt=$@ -DWRAP_W=40 -DSCAN_STOP $(TICKER_DEFS)
+# (the stack: 2K; the rig saw under 300 bytes used, network calls and the
+# timer included: emu/dos/ticker.lua's "stack never used")
+LDFLAGS_EXTRA_MSDOS = OPTION map=build/$(PRODUCT)-msdos.map OPTION stack=2048
+ASFLAGS_EXTRA_MSDOS = -zq -0
+DISK_EXTRA_FILES_MSDOS = r2r/msdos/tsel.com
+
 include mekkogx/toplevel-rules.mk
+
+r2r/msdos/tsel.com: tools/dos/tsel.asm
+	@mkdir -p build r2r/msdos
+	wasm -zq -fo=build/tsel.o $<
+	wlink option quiet format dos com name $@ file build/tsel.o
+
+msdos/disk-post::
+	printf '@ECHO OFF\r\nTSEL\r\n' > build/autoexec.bat
+	mcopy -o -i $(DISK) build/autoexec.bat "::AUTOEXEC.BAT"
 
 adam/executable-post::
 	python3 -I tools/adam_end.py r2r/adam/$(PRODUCT).map
@@ -116,7 +159,7 @@ coco/disk-post::
 # the feed table, before every build (mkfeeds.py leaves an unchanged file
 # alone, so nothing rebuilds for nothing)
 $(R2R_DIR)/atari5200/$(MEKKO_TARGET) $(R2R_DIR)/atari/$(MEKKO_TARGET) $(R2R_DIR)/coco/$(MEKKO_TARGET) \
-$(R2R_DIR)/adam/$(MEKKO_TARGET): feeds
+$(R2R_DIR)/adam/$(MEKKO_TARGET) $(R2R_DIR)/msdos/$(MEKKO_TARGET): feeds
 
 HOST_SRC = src/fold.c src/date.c src/pick.c
 
@@ -129,8 +172,18 @@ build/vectors.txt: tools/mkvectors.py tools/feeds.py $(wildcard tests/data/feeds
 	@mkdir -p build
 	python3 -I tools/mkvectors.py $@
 
-test: build/test_feeds build/vectors.txt
+build/test_unlz: tests/test_unlz.c src/msdos/unlz.c src/msdos/unlz.h
+	@mkdir -p build
+	cc -std=c99 -Wall -Wextra -O1 -g -fsanitize=address,undefined -o $@ \
+	    tests/test_unlz.c src/msdos/unlz.c
+
+build/unlz_vectors.bin: tests/mkunlzvec.py $(wildcard src/msdos/*/gen/mast.c)
+	@mkdir -p build
+	python3 -I tests/mkunlzvec.py $@
+
+test: build/test_feeds build/vectors.txt build/test_unlz build/unlz_vectors.bin
 	build/test_feeds build/vectors.txt
+	build/test_unlz build/unlz_vectors.bin
 
 feeds:
 	python3 -I tools/mkfeeds.py $(if $(FEED_BASE),--base $(FEED_BASE))
@@ -140,3 +193,4 @@ mast:
 	python3 -I tools/cocomast.py
 	python3 -I tools/adamfont.py
 	python3 -I tools/tmsmast.py
+	python3 -I tools/dosmast.py

@@ -2,8 +2,8 @@
 
 The newest posts from 21 news, tech and other feeds, typed out as a ticker
 on an Atari 5200 with a FujiNet cart, an Atari 400/800/XL/XE (48K), a
-TRS-80 Color Computer 1, 2 or 3, or a Coleco Adam, with a FujiNet. It is
-built on
+TRS-80 Color Computer 1, 2 or 3, a Coleco Adam, or an IBM PC or compatible
+(CGA, PCjr or Tandy 1000, VGA or MCGA), with a FujiNet. It is built on
 fujinet-atariage-ticker, with the same look and
 behaviour.
 
@@ -23,6 +23,19 @@ MC6847's own characters.*
 ![The ticker on the Adam](docs/ticker-adam.png)
 
 *The Adam, in adamcore (FujiNet Go Adam's core).*
+
+![The ticker on a PC with CGA](docs/ticker-msdos-cga.png)
+
+*A PC with CGA (TICKER.EXE), in MAME, on the live feeds: the whole screen in
+Reuters' palette.*
+
+![The ticker on a PCjr](docs/ticker-msdos-jr.png)
+
+*A PCjr (TICKERJR.EXE), in MAME.*
+
+![The ticker on a PC with VGA](docs/ticker-msdos-vga.png)
+
+*A PC with VGA (TICKVGA.EXE), in MAME.*
 
 ## What it does
 
@@ -50,6 +63,8 @@ Each row scrolls up smoothly, one scanline a frame. It is then typed at 300
 baud (30 characters a second; 25 on a PAL machine), with a quiet tick per
 character. A block cursor blinks between posts. `*` on the 5200's keypad,
 ESC on the 800, BREAK on the CoCo, or ESCAPE on the Adam goes back to CONFIG.
+On the PC, ESC goes back to CONFIG through the FujiNet ISA card's ROM; with a
+serial FujiNet (FUJINET.SYS) it goes back to DOS.
 
 ### The feeds
 
@@ -122,6 +137,26 @@ The Adam, in adamcore (`emu/adam`) over AdamNet-over-IP:
 - every RAM and VRAM dump checked: the screen shows what the shadow holds;
 - the self-test build: 0 BAD.
 
+The PC, in MAME (`emu/dos`) with FUJINET.SYS on COM1, through fujinet-pc
+RS232:
+- one live rotation of all 21 feeds (CGA). TechCrunch (403) and the
+  Guardian (406) refused this host that day, curl too, so their error rows
+  were typed; every other feed was shown;
+- CGA (the 5150) and VGA: 15 and 10 minutes against fakefeed, with every
+  added post shown once (bar one each, added in the run's last second); the
+  PCjr (128K, 9600 baud): 25 minutes, 85 of 86, none twice;
+- error and long-body runs (CGA);
+- TSEL picks each machine's program, and TICKVGA or TICKERJR typed on a
+  CGA hands over to TICKER; TICKER runs on a VGA too (the palette
+  registers' path);
+- ESC: back to DOS's prompt in DOS's own mode; with a stand-in for the ISA
+  card's ROM (`emu/dos/romstub.asm`), the FujiNet is told to boot CONFIG
+  (command D6h, CONFIG) and the PC warm-starts;
+- sound (WAV): a tick a character, the chime's 880 and 1320 Hz, silence
+  while idle;
+- MCGA: DOSBox-X's, which TSEL takes to TICKVGA (looked at by eye);
+- speed in 86Box (below).
+
 ## Building
 
 ```
@@ -129,7 +164,8 @@ make atari5200       # r2r/atari5200/rss-ticker.bin: a 32K cart image (load it a
 defoogi make atari   # r2r/atari/rss-ticker.com (an XEX) and rss-ticker.atr (boots with picoboot)
 defoogi make coco    # r2r/coco/rss-ticker.dsk: TICKER.BIN and AUTOEXEC.BAS
 defoogi make adam    # r2r/adam/rss-ticker.ddp
-make test            # fold, date and pick on the host, over every saved feed
+defoogi make msdos   # r2r/msdos/rss-ticker.img: TICKER.EXE, TICKERJR.EXE, TICKVGA.EXE, TSEL.COM
+make test            # fold, date and pick on the host, over every saved feed; the PC's LZ
 make mast            # regenerate the mastheads (Pillow, rsvg-convert; XRoar's source for the CoCo preview)
 ```
 
@@ -139,13 +175,14 @@ The 5200 builds on the host. It needs:
   which has the 5200 bus, the crt0 that skips the BIOS title, and the keypad;
 - `mekkogx/`, vendored from fk-5200, which has the atari5200 platform.
 
-The 800, the CoCo and the Adam build in defoogi, which has mekkogx's `atr`,
-CMOC, decb and z88dk. Their fujinet-lib is release 5.1.1, downloaded into
-`_cache`.
+The 800, the CoCo, the Adam and the PC build in defoogi, which has
+mekkogx's `atr`, CMOC, decb, z88dk, Open Watcom and mtools. Their
+fujinet-lib is release 5.1.1, downloaded into `_cache`.
 
 `src/gen/feeds.c` (the feed table) is written again on every build. The
 mastheads (`src/atari/gen/mast.s`, `src/coco/gen/mast.c`,
-`src/adam/gen/mast.c`) are checked in, so a build doesn't need Pillow.
+`src/adam/gen/mast.c`, `src/msdos/*/gen/mast.c`) are checked in, so a
+build doesn't need Pillow.
 
 Test builds take `TICKER_DEFS`. Delete `build/` between variants:
 
@@ -256,6 +293,84 @@ rows 5-23  the posts, 32 columns, each row in its feed's colours (the
   It warns that `++s >= 255` is always false on a `uint8_t`, and it can't
   take `sizeof` a struct member. The self-test build gives 0 BAD.
 
+### The PC (MS-DOS)
+
+One 360K disk holds three programs, built from `src/msdos` with Open
+Watcom (small model, 8086 instructions). Its `AUTOEXEC.BAT` runs
+`TSEL.COM` (`tools/dos/tsel.asm`), which types the right one at DOS's
+prompt:
+
+| Program | Machine | Screen | Sound |
+|---|---|---|---|
+| `TICKER.EXE` | CGA (and EGA) | mode 4, 320 x 200, 4 colours | the speaker |
+| `TICKERJR.EXE` | PCjr (128K), Tandy 1000 | mode 9, 320 x 200, 16 colours | the SN76496 |
+| `TICKVGA.EXE` | VGA, MCGA | mode 13h, 320 x 200, 256 colours | the speaker |
+
+A program typed on a machine it can't use hands over to `TICKER`, which
+runs on all of them. The disk isn't bootable: it is run from DOS with the
+FujiNet's driver, as the FujiNet's DOS games are.
+
+```
+lines 0-39    the masthead, 320 x 40, from the same logos as the others'
+lines 40-199  the posts: 20 rows of 40 columns, each row in its feed's
+              colours, kept as it scrolls up
+```
+
+- **Colours:**
+  - **CGA**'s four colours are each feed's own: its background (any of the
+    16) and one of the four palettes, which `tools/dosmast.py` picks to
+    draw the logo and the rows best (or `cga` in `tools/looks.py`). The
+    whole screen takes them when the feed's masthead comes in, older rows
+    too.
+  - **PCjr and Tandy:** the 16 RGBI colours, each look colour the nearest
+    (`rgbi` in `tools/looks.py` where that's wrong).
+  - **VGA and MCGA:** each masthead keeps its anti-aliasing in up to 32
+    colours, in one of two DAC banks that take turns, so a new masthead's
+    colours are in place before it is drawn. The rows' colours are fixed
+    DAC entries.
+  - Colours are set through the BIOS only: INT 10h AH=0Bh on a CGA, the
+    palette registers (AH=10h) on an EGA, VGA, PCjr or Tandy, the DAC
+    calls on a VGA or MCGA.
+- **Font:** the Adam's: Namco capitals with lower case drawn to match
+  (`tools/adamfont.py`), 8 x 8.
+- **Scrolling:** a whole row at a time, as on the Adam: the screen's text is
+  moved up 8 lines. One line a frame would mean 12-48K moved every frame.
+- **The clock:** the PIT runs at 60 Hz (`src/msdos/timer.asm`) and passes the
+  BIOS its 18.2 ticks a second. It also blinks the cursor (an XOR of its
+  cell) and plays the chime, so both go on while the ticker waits on the
+  FujiNet.
+- **Sound:** a tick is a click of the speaker, or 0.4 ms of the SN76496's
+  noise. The chime is 880 Hz then 1320 Hz; on the SN76496 it fades.
+- **The FujiNet** is INT F5h, FUJINET.SYS's or the ISA card's ROM, through
+  fujinet-lib's msdos release. With neither, the vector is pointed at a stub
+  that fails every call, so the ticker says it has no connection.
+- **Quitting:** ESC. With the card's ROM (`FUJIROM` in INT F5h's segment, as
+  CONFIG checks), the FujiNet is set to boot CONFIG and the PC warm-starts.
+  With FUJINET.SYS, everything is unhooked and DOS gets its screen mode back.
+- **The PCjr's memory:** mode 9 takes the top 32K of the first 128K, which
+  DOS hands out to programs. TICKERJR sets the mode without clearing it,
+  and says so and ends if it overlaps the screen. The programs load in 41K
+  (TICKER), 42K (TICKERJR) and 60K (TICKVGA), stack included (2K, of which
+  the rig saw under 300 bytes used). On a 128K PCjr with PC DOS 2.1 and
+  FUJINET.SYS, TICKERJR's memory ends at 87K (Watcom's start-up keeps a
+  little heap past the program), 9K under the screen at 96K.
+
+Speed on a real PC's timing (86Box, `emu/dos/86box.sh`; a frame is 16.7 ms):
+
+| Machine | Row move | Masthead | Character | Late characters |
+|---|---|---|---|---|
+| IBM 5150, CGA, 4.77 MHz | 64 ms | 123 ms | 1.6 ms | 0 |
+| PCjr | 84 ms | 215 ms | 2.7 ms | 11-16 of 2186, a frame each |
+| Tandy 1000 | 62 ms | 140 ms | 1.8 ms | 0 |
+| IBM XT, 8-bit VGA (OTI-037C) | 267 ms | 133 ms | 1.1 ms | 0 |
+| 8 MHz 8086, VGA (PC2086) | 122 ms | 72 ms | 0.6 ms | 0 |
+
+Every machine types at 30 characters a second; the row move is a pause
+between rows. Moving it with `rep movsw` was 2.3 times slower on both VGAs,
+and no faster on the others, than Watcom's `_fmemmove`. The LZ copies are
+`rep movsb`: Watcom's C loop kept both far pointers in memory, and the
+PCjr's mastheads took 1.6 s.
+
 ## Mastheads
 
 On the Ataris, `tools/mkmast.py` draws each masthead from the logo in
@@ -299,6 +414,25 @@ pack to 11K with the same LZ77 code, unpacked by `src/adam/vdp.asm`.
 Adam's font (`tools/adamfont.py`).
 
 ![The Adam mastheads](docs/adam-mastheads.png)
+
+The PC's are drawn by `tools/dosmast.py`, with mkmast's drawing at 320 x 40
+(each pixel 5/6 as wide as tall), three times: in each feed's CGA palette,
+in the 16 RGBI colours, and anti-aliased in up to 32 VGA colours (the
+look's own and blends of each pair). They pack to 12K, 13K and 32K with
+the same LZ77 code, each a far array of its own. The CGA's and the PCjr's
+are packed as lines in order, though their screens keep the even and odd
+lines (CGA) or every fourth line (PCjr) in banks of their own; that way a
+line follows the one above it, and the PCjr's pack 30% smaller.
+`src/msdos/unlz.c` unpacks them straight onto the screen, and `make test`
+checks it against the Python. `make mast` also writes the three sheets, with sample rows in
+each build's colours. On the CGA sheet each tile shows the screen as it is
+while that feed's masthead is up.
+
+![The PC's CGA mastheads](docs/msdos-cga-mastheads.png)
+
+![The PC's PCjr and Tandy mastheads](docs/msdos-jr-mastheads.png)
+
+![The PC's VGA mastheads](docs/msdos-vga-mastheads.png)
 
 ## Testing
 
@@ -376,6 +510,34 @@ emu/adam/vramcheck.py /tmp/soaka r2r/adam/rss-ticker.map
 CONFIG=1 KEYS=keys WAV=1 emu/adam/run.sh /tmp/cfga     # keys: "70 \e"
 ```
 
+The PC's rig is `emu/dos/run.sh`. It boots PC DOS 2.1 in MAME's 5150 (CGA),
+the 5150 with MAME's VGA, or the PCjr (MAME 0.263, whose PCjr takes 128K),
+with FUJINET.SYS on the serial port. MAME's null modem is a socket to a
+private fujinet-pc RS232, and fakefeed runs beside it, in a namespace.
+`emu/dos/ticker.lua` finds the program's data segment by a marker, writes
+the same log for `check_posts.py` (upper-cased, like the others'), saves
+MAME's pictures and presses ESC. `emu/dos/build.sh` builds a variant from
+clean, with its maps, into `build/dos-NAME`. `NOFN=1` runs a canned build
+with no FujiNet, as fast as MAME goes. `ROMSTUB=1` puts in
+`emu/dos/romstub.asm`, which stands in for the ISA card's ROM and records
+the calls made to it. `emu/dos/86box.sh` times a `TICKER_STATS` build in
+86Box.
+
+```
+emu/dos/build.sh rig '-DVISIT_SECS=5' FEED_BASE=http://127.0.0.1:8099/
+SECS=1000 TK_EVERY=3 R2R=build/dos-rig emu/dos/run.sh /tmp/soakd --add-each 2 --redate bbc
+MACHINE=vga ... ; MACHINE=pcjr SECS=1600 ... --add-each 1   # (the PCjr: 9600 baud)
+emu/check_posts.py /tmp/soakd
+emu/dos/build.sh fake '-DTICKER_FAKE_DATA -DVISIT_SECS=5'
+NOFN=1 TK_ESC=120 R2R=build/dos-fake emu/dos/run.sh /tmp/escd       # ESC to DOS
+ROMSTUB=1 NOFN=1 TK_ESC=120 R2R=build/dos-fake emu/dos/run.sh /tmp/escr   # (defoogi-build romstub.com first)
+emu/dos/build.sh stats '-DTICKER_FAKE_DATA -DVISIT_SECS=5 -DTICKER_STATS'
+VM="$HOME/Vintage/IBM 4860 PCjr" emu/dos/86box.sh /tmp/speedjr
+```
+
+MAME's 8088 runs 2-3 times too fast to time anything, so speed comes from
+86Box only.
+
 ```
 SECS=900 EVERY=4 POKEY=1 emu/atari/rig.sh /tmp/soak8 --add-each 1 --insert-at 3
 emu/check_posts.py /tmp/soak8
@@ -399,8 +561,9 @@ SECS=150 GTIA=1 POKEY=1 PAL=1 emu/atari/rig.sh /tmp/pal8   # (a canned build)
   ESP32-S3, and fujinet-pc RS232), `rs232Network::fujidev_set_query` keeps
   every byte of the query, NULs included, as of 2026-12. A query padded to
   256 bytes, as SIO clients send it, then matches nothing. `src/feed.c` sends
-  `strlen` bytes on the 5200, and on the Adam, where AdamNet would spend
-  30 ms a query on the padding.
+  `strlen` bytes on the 5200 and the PC (whose INT F5h goes to FujiBus
+  too), and on the Adam, where AdamNet would spend 30 ms a query on the
+  padding.
 - **The parser's line ending is set to `$FF`.** UTF-8 never uses that byte.
   Otherwise it is `$9B` on the cart and CR LF on fujinet-pc.
 - **Entities are decoded on the Atari.** Feeds encode some entities twice (Al
@@ -423,6 +586,7 @@ SECS=150 GTIA=1 POKEY=1 PAL=1 emu/atari/rig.sh /tmp/pal8   # (a canned build)
 | `src/atari5200/` | the 5200's linker config |
 | `src/coco/` | the CoCo: screen, IRQ clock, keys, sound, CONFIG; CMOC header shims; mastheads |
 | `src/adam/` | the Adam: screen and glyph cache, keys, CONFIG (`scr.c`); VDP writers, NMI, sound, LZ unpacker (`vdp.asm`); mastheads |
-| `tools/` | `feeds.py`, `looks.py`, `mkfeeds.py`, `mkmast.py`, `cocomast.py`, `tmsmast.py`, `mkvectors.py`, `fakefeed.py`; `vdg.py` draws VDG screens; `adam_end.py` checks the Adam program's size |
+| `src/msdos/` | the PC: plat.h over a screen (`scr.c`), the machine, keys, CONFIG (`plat.c`), the 60 Hz clock (`timer.asm`), LZ (`unlz.c`); `cga/`, `jr/`, `vga/` each build's screen and mastheads; `spk/` the speaker, `jr/snd.c` the SN76496 |
+| `tools/` | `feeds.py`, `looks.py`, `mkfeeds.py`, `mkmast.py`, `cocomast.py`, `tmsmast.py`, `dosmast.py`, `mkvectors.py`, `fakefeed.py`; `vdg.py` draws VDG screens; `adam_end.py` checks the Adam program's size; `dos/tsel.asm` the PC's program picker |
 | `assets/logos/` | the logos, and where each came from |
-| `emu/` | the MAME rig (5200), `emu/atari/` the atari800 rig, `emu/coco/` the CoCo's MAME rig, `emu/adam/` the Adam's adamcore rig |
+| `emu/` | the MAME rig (5200), `emu/atari/` the atari800 rig, `emu/coco/` the CoCo's MAME rig, `emu/adam/` the Adam's adamcore rig, `emu/dos/` the PC's MAME and 86Box rigs |
