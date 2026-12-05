@@ -229,7 +229,7 @@ void plat_init(void)
     r.h.ah = 0x0F;
     int86(0x10, &r, &r);
     old_mode = r.h.al;
-    vid_init();                 /* (TICKERJR may end here: no room for mode 9) */
+    vid_init();                 /* (TICKERJR may hand over here: no room for mode 9) */
 
     old_int8 = _dos_getvect(0x08);
     old_int1b = _dos_getvect(0x1B);
@@ -280,8 +280,8 @@ void plat_restore(void)
     int86(0x10, &r, &r);
 }
 
-/* Say why we can't go on, in the text mode we came from, and end. */
-void plat_fail(const char *why)
+/* The text mode we came from: back to it. */
+static void old_screen(void)
 {
     union REGS r;
 
@@ -292,8 +292,22 @@ void plat_fail(const char *why)
         r.h.al = old_mode;
         int86(0x10, &r, &r);
     }
+}
+
+/* Say why we can't go on, in the text mode we came from, and end. */
+void plat_fail(const char *why)
+{
+    old_screen();
     puts(why);
     exit(1);
+}
+
+/* Say why, and leave it to the CGA build. */
+void plat_to_cga(const char *why)
+{
+    old_screen();
+    puts(why);
+    hand_over(CGA_PROG);
 }
 
 uint16_t plat_frames(void)

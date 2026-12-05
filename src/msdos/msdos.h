@@ -39,6 +39,7 @@ extern uint16_t plat_mem[4];    /* (the rig) our PSP, our block's end, the
 void     plat_init(void);       /* (scr_init) everything hooked */
 void     plat_restore(void);    /* everything back as DOS had it */
 void     plat_fail(const char *why);    /* the old mode, why, the end */
+void     plat_to_cga(const char *why);  /* the old mode, why, TICKER typed */
 void     type_in(const char *k);    /* keys into the BIOS's buffer */
 
 /* timer.asm: the PIT at 60 Hz */
